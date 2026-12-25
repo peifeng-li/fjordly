@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="在峡湾等你 · Fjordly">
+<meta property="og:description" content="炉火还暖着，桌上有两杯咖啡。">
+<meta name="theme-color" content="#31372f">
+<meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
+<link rel="icon" type="image/svg+xml" href="./hytte.svg">
+<title>在峡湾等你 · Fjordly</title>
+  <script type="module" crossorigin src="./assets/index-BiO3ZFAO.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-BHiRgJW9.js">
+  <link rel="modulepreload" crossorigin href="./assets/ambient-DoKhLMlx.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CmErOLsw.css">
+</head>
+<body data-mode="loading">
+<canvas id="world" aria-label="挪威峡湾小屋"></canvas>
+<div id="shade"></div>
+<section id="loading">
+  <div class="mark" data-icon="mark"></div>
+  <div class="logotype">Fjordly</div>
+  <span id="loadText">正把炉火点起来</span>
+  <div class="track"><span id="fill"></span></div><output id="percent">0%</output>
+  <button id="retry" hidden>重新加载</button>
+</section>
+<header>
+  <div class="brand"><span class="mark" data-icon="mark"></span><span class="logotype">Fjordly</span></div>
+  <nav aria-label="常用操作">
+    <button class="season" id="jul" title="圣诞装饰 · C" aria-pressed="false"><i data-icon="fir"></i><span>圣诞</span><kbd>C</kbd></button>
+    <button class="circle" id="sound" title="静音 · M" aria-label="静音"></button>
+    <button class="circle" id="photo" title="保存照片 · P" aria-label="拍照" data-icon="camera"></button>
+    <button class="circle" id="pause" title="时间与设置 · Esc" aria-label="时间与设置" data-icon="settings"></button>
+  </nav>
+</header>
+<main id="invitation">
+  <div class="kicker"><span></span>HJØRUNDFJORDEN &nbsp; / &nbsp; NORGE</div>
+  <h1>在峡湾等你</h1>
+  <p>炉火还暖着，桌上有两杯咖啡。</p>
+  <button class="cta" id="start">走进小屋<i data-icon="arrow"></i></button>
+</main>
+<div id="foot"><span><kbd>W A S D</kbd> 移动</span><span>鼠标环顾</span><span><kbd>B</kbd> 布置</span><span><kbd>Esc</kbd> 菜单</span></div>
+<div id="hud"><span id="clock"><i data-icon="sun"></i><span>黄昏</span></span><span class="keys"><kbd>B</kbd> 布置 &nbsp; <kbd>Esc</kbd> 菜单</span></div>
+<div id="reticle"></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section id="tray" aria-label="布置小屋">
+  <div id="tip"></div>
+  <div class="trayHead">
+    <div class="tabs" role="group" aria-label="物品分类">
+      <button data-cat="0">室内</button><button data-cat="1">院子</button><button data-cat="2">节日</button>
+    </div>
+    <span id="modehint"></span>
+    <button id="leaveBuild" title="结束布置">完成 <i data-icon="tick"></i></button>
+  </div>
+  <div class="rack"><button data-step="-1" aria-label="上一个" data-icon="left"></button><div id="stock"></div><button data-step="1" aria-label="下一个" data-icon="right"></button></div>
+  <div class="shortcuts"><span>左键 放置</span><span>右键拖动 环顾</span><span><kbd>R</kbd> 旋转</span><span><kbd>E</kbd> 拿起</span><span><kbd>X</kbd> 收起</span><span>滚轮 切换</span></div>
+</section>
+<aside id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
+  <div class="panel">
+    <div class="panelHead"><div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; HYTTE</div><h2 id="menuTitle">歇一会儿</h2></div>
+      <button id="menuPhoto" class="round" title="保存照片 · P" aria-label="保存照片" data-icon="camera"></button>
+      <button id="close" class="round" aria-label="关闭菜单" data-icon="close"></button>
+    </div>
+    <div class="row"><label for="time">时光</label><output id="when">黄昏</output></div>
+    <input type="range" id="time" min="0" max="3" step=".01" value="2" aria-label="时间">
+    <div class="marks"><button data-time="0">清晨</button><button data-time="1">白天</button><button data-time="2">黄昏</button><button data-time="3">夜晚</button></div>
+    <div class="row"><span>画质</span><div class="select"><button data-quality="low">低</button><button data-quality="medium">中</button><button data-quality="high">高</button></div></div>
+    <div class="row"><span>圣诞装饰</span><button id="menuJul" class="toggle" role="switch" aria-label="圣诞装饰" aria-checked="false"></button></div>
+    <div class="row"><span>环境声</span><button id="menuSound" class="toggle" role="switch" aria-label="环境声" aria-checked="true"></button></div>
+    <div class="divider"></div>
+    <div class="row"><span>小屋布置</span><small id="saved">自动保存在这台设备上</small></div>
+    <div class="files"><button id="saveOut"><i data-icon="down"></i>导出存档</button><button id="saveIn"><i data-icon="up"></i>导入存档</button></div>
+    <input type="file" accept=".json,application/json" id="file" hidden>
+    <div class="files secondary"><button id="backToGate">回到院门</button><button id="reset">重置布置</button></div>
+    <div id="confirmation" hidden><p id="question"></p><button id="never">取消</button><button id="yes">确认</button></div>
+    <details><summary>操作说明</summary>
+    <p>WASD 移动，Shift 快走，鼠标环顾。门会自动开合。鼠标未锁定时，按住鼠标拖动环顾。</p>
+    <p>按 B 开始布置。点选物件，左键放下，按住右键拖动环顾。R 转 15°，Shift R 转 90°。对准物件按 E 拿起，再按一次放回原位。X 收起，⌘ Z 撤销。</p>
+    <p>物件发红表示此处放不下。桌子等家具移动时，上面的摆件一起移动。C 切换圣诞，M 静音，P 拍照。Esc 打开菜单。</p>
+    <p><a href="./CREDITS.txt" target="_blank" rel="noopener noreferrer">素材与许可 ↗</a></p>
+    </details>
+    <button class="cta resume" id="resume">继续散步<i data-icon="arrow"></i></button>
+  </div>
+</aside>
+</body>
+</html>
