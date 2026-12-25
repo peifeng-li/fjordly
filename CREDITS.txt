@@ -24,9 +24,14 @@ Fjordly  /  在峡湾等你
 
 - [Backyard POV](https://github.com/RezAIT00/agent-demos/tree/main/prompts/backyard-pov) 的米制坐标、脚本化搭建、分机位复查流程。
 - [EZ-Tree](https://github.com/dgreenheck/ez-tree)（MIT）树枝层次与叶簇方向，[Three.js Water](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/objects/Water.js)（MIT）水面反射。[Windcrest](https://github.com/kloserock97-tech/windcrest) 仅作草簇和风的思路参考，未使用其源码或资产。
+- 家居编辑参考 [OpenPlan3D](https://github.com/laanlabs/openPlan3D)（MIT）中的房间分类、家具调整，以及 [Three.js Configurators](https://github.com/1MrHad1/threejs-configurators)（MIT）按部件选择木纹和织物的做法。未引入这些项目的代码、模型或贴图。布料印花和藤编起伏在 Blender 中生成，用上表的 CC0 亚麻及木材提供底纹。
 - 渲染使用 [Three.js](https://github.com/mrdoob/three.js)（MIT）及其 GLTFLoader、HDRLoader、Meshopt 解码器。压缩使用 [meshoptimizer](https://github.com/zeux/meshoptimizer)（MIT）及 [glTF Transform](https://gltf-transform.dev/)（MIT）。
 - [N8AO](https://github.com/N8python/n8ao)（CC0）用于高画质的接触阴影，依赖 [postprocessing](https://github.com/pmndrs/postprocessing)（Zlib）。
 - 开发工具包括 Blender / Cycles、Vite、Playwright、Sharp，仅在开发时使用。木屋与院景模型、室内道具、猫的虎斑纹、玫瑰彩绘、地毯纹样和交互在本项目制作。环境声由 Web Audio 合成，没有外部音乐或采样。
+
+## 建筑、家具与图案
+
+主屋、厨房与浴室、粮仓、院景、家具和节日摆件由本项目用 Blender 脚本建模。外墙、室内和地形分别烘焙。图册缩略图从同一批模型生成。墙地、软装和包装纸共享自制印花分色图。蔷薇、风铃草、八瓣花、双色格纹、窄条纹、毛绒起伏、编绳、八角地砖和点心表面的气孔为程序化绘制。小幅风景和植物挂画由脚本生成。杯瓶与镜面效果由运行时着色器绘制。中文和西文字体使用设备上的系统字库，页面不分发字体文件。
 
 ## 峡湾
 

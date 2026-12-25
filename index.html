@@ -10,10 +10,10 @@
 <meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
 <link rel="icon" type="image/svg+xml" href="./hytte.svg">
 <title>在峡湾等你 · Fjordly</title>
-  <script type="module" crossorigin src="./assets/index-CYTykpwH.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-DkL3lfiF.js">
-  <link rel="modulepreload" crossorigin href="./assets/ambient-BK11XlKa.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CmErOLsw.css">
+  <script type="module" crossorigin src="./assets/index-BYHru4qz.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-D8PRtuXG.js">
+  <link rel="modulepreload" crossorigin href="./assets/ambient-BoMaJueb.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BSoBa1na.css">
 </head>
 <body data-mode="loading">
 <canvas id="world" aria-label="挪威峡湾小屋"></canvas>
@@ -42,6 +42,20 @@
 </main>
 <div id="foot"><span><kbd>W A S D</kbd> 移动</span><span>鼠标环顾</span><span><kbd>B</kbd> 布置</span><span><kbd>Esc</kbd> 菜单</span></div>
 <div id="hud"><span id="clock"><i data-icon="sun"></i><span>黄昏</span></span><span class="keys"><kbd>B</kbd> 布置 &nbsp; <kbd>Esc</kbd> 菜单</span></div>
+<aside id="overhead" aria-label="布置视角">
+  <button id="overlook" aria-pressed="false" title="在俯视与第一人称间切换 · Q"><i data-icon="plan"></i><span>俯视布置</span><kbd>Q</kbd></button>
+  <div id="places" role="group" aria-label="俯视范围">
+    <button data-stop="house">全屋</button><button data-stop="living">客厅</button><button data-stop="sleep">床边</button><button data-stop="dining">餐桌</button><button data-stop="kitchen">厨房</button><button data-stop="bath">浴室</button>
+  </div>
+  <div id="maptools">
+    <button id="hand" aria-pressed="true" title="取消当前摆放，拖动现有物件 · Esc" aria-label="移动物件" data-icon="hand"></button>
+    <button id="showLamps" aria-pressed="false" title="显示或隐藏吊灯" aria-label="显示吊灯" data-icon="pendant"></button>
+    <span></span>
+    <button id="nearer" title="放大" aria-label="放大" data-icon="plus"></button>
+    <button id="further" title="缩小" aria-label="缩小" data-icon="minus"></button>
+  </div>
+  <div id="you" hidden></div>
+</aside>
 <div id="reticle"></div>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <section id="tray" aria-label="布置小屋">
@@ -51,11 +65,62 @@
       <button data-cat="0">室内</button><button data-cat="1">院子</button><button data-cat="2">节日</button>
     </div>
     <span id="modehint"></span>
+    <div class="history">
+      <button id="undo" data-icon="undo" title="撤销 · ⌘ Z" aria-label="撤销" disabled></button>
+      <button id="redo" data-icon="redo" title="重做 · ⇧ ⌘ Z" aria-label="重做" disabled></button>
+    </div>
+    <button id="browse" aria-haspopup="dialog" title="挑选、试搭与收藏 · G"><i data-icon="grid"></i>图册 <kbd>G</kbd></button>
+    <button id="paint" title="点选家具改款或换色 · F" aria-pressed="false"><i data-icon="brush"></i>改造 <kbd>F</kbd></button>
+    <button id="decorateRoom" title="墙面、地板与线脚 · H"><i data-icon="house"></i>墙地 <kbd>H</kbd></button>
     <button id="leaveBuild" title="结束布置">完成 <i data-icon="tick"></i></button>
   </div>
   <div class="rack"><button data-step="-1" aria-label="上一个" data-icon="left"></button><div id="stock"></div><button data-step="1" aria-label="下一个" data-icon="right"></button></div>
-  <div class="shortcuts"><span>左键 放置</span><span>右键拖动 环顾</span><span><kbd>R</kbd> 旋转</span><span><kbd>E</kbd> 拿起</span><span><kbd>X</kbd> 收起</span><span>滚轮 切换</span></div>
+  <div class="shortcuts bird"><span>拖动物件</span><span>右键 平移</span><span>滚轮 缩放</span><span><kbd>R</kbd> 旋转</span><span><kbd>F</kbd> 改造</span><span><kbd>X</kbd> 收起</span><span><kbd>Esc</kbd> 松手</span></div>
+  <div class="shortcuts eye"><span>左键 放置</span><span>右键拖动 环顾</span><span><kbd>R</kbd> 旋转</span><span><kbd>E</kbd> 拿起</span><span><kbd>X</kbd> 收起</span><span><kbd>V</kbd> 同款</span><span>滚轮 切换</span></div>
 </section>
+<aside id="library" role="dialog" aria-modal="true" aria-labelledby="libraryTitle" hidden>
+  <section id="catalogue" class="panel">
+    <div class="panelHead">
+      <div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; KATALOG</div><h2 id="libraryTitle">物件图册</h2></div>
+      <label id="find"><i data-icon="search"></i><input type="search" placeholder="搜物件、房间或材质" id="query" autocomplete="off" aria-label="搜索物件" maxlength="48"></label>
+      <button id="closeBrowse" class="round" data-icon="close" aria-label="关闭图册"></button>
+    </div>
+    <div id="sheets">
+      <div id="families" role="group" aria-label="图册分类"></div>
+      <div id="pages">
+        <div id="listTitle"><span id="familyTitle"></span><span id="matches" aria-live="polite"></span></div>
+        <div id="pieces" role="list" aria-label="可选款式"></div>
+        <div id="empty" hidden><i data-icon="sprig"></i><strong></strong><span></span></div>
+      </div>
+    </div>
+    <div class="bookFooter"><span>点图片试搭，点 ＋ 直接摆放</span><span id="bookSeason"></span><span>按 <kbd>Esc</kbd> 返回</span></div>
+  </section>
+</aside>
+<aside id="turntable" aria-label="试搭预览" hidden>
+  <button id="backToBook"><i data-icon="left"></i> 回到图册</button>
+  <div id="sampleName"><span class="eyebrow">FJORDLY &nbsp; / &nbsp; PRØVEROM</span><h2></h2><span id="sampleSize"></span></div>
+  <div class="gestures"><i data-icon="spin"></i>拖动旋转<span></span>滚轮缩放<button id="recenter">复位</button></div>
+</aside>
+<aside id="studio" class="panel" role="dialog" aria-labelledby="studioTitle" hidden>
+  <div class="panelHead"><div><span class="eyebrow">FJORDLY &nbsp; / &nbsp; VERKSTED</span><h2 id="studioTitle"></h2></div>
+    <button id="newAngle" hidden title="切换机位，也可拖动画面环顾"><i data-icon="spin"></i>换个角度</button>
+    <button id="keepPaint" class="round heart" aria-label="收藏这款" aria-pressed="false" title="收藏颜色与款式" data-icon="heart"></button>
+    <button id="closePaint" class="round" aria-label="取消改造" data-icon="close"></button>
+  </div>
+  <div id="zones" class="choices" role="group" aria-label="选择房间" hidden></div>
+  <div class="row" id="powerRow" hidden><h3>点灯</h3><button class="toggle" role="switch" aria-label="点灯" id="power" aria-checked="true"></button></div>
+  <section id="shapeGroup"><h3>款式</h3><div id="shapes" class="choices"></div></section>
+  <div id="parts" class="choices" role="group" aria-label="改造部位"></div>
+  <div id="compass" class="choices" role="group" aria-label="选择墙面" hidden></div>
+  <p id="fixedSample" hidden>这件物品保留原有的模样。</p>
+  <div class="row" id="materialLabel"><h3>材质</h3><button id="resetSurface">还原此处</button></div>
+  <div id="materials" class="choices" role="group" aria-label="材质选择"></div>
+  <section id="colourGroup">
+    <div class="row"><h3 id="paintCaption">配色</h3><div id="dye" class="choices" role="group" aria-label="配色部位" hidden></div><label for="paintSample" id="customPaint">自选色 <output id="paintValue"></output><input id="paintSample" type="color" aria-label="自选色"></label></div>
+    <div id="colours" role="group" aria-label="颜色"></div>
+  </section>
+  <footer><button id="resetPaint">恢复原款</button><button id="cancelPaint">取消</button><button id="savePaint"><span>用这一款</span><i data-icon="tick"></i></button></footer>
+</aside>
 <aside id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
   <div class="panel">
     <div class="panelHead"><div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; HYTTE</div><h2 id="menuTitle">歇一会儿</h2></div>
@@ -76,7 +141,10 @@
     <div id="confirmation" hidden><p id="question"></p><button id="never">取消</button><button id="yes">确认</button></div>
     <details><summary>操作说明</summary>
     <p>WASD 移动，Shift 快走，鼠标环顾。门会自动开合。鼠标未锁定时，按住鼠标拖动环顾。</p>
-    <p>按 B 开始布置。点选物件，左键放下，按住右键拖动环顾。R 转 15°，Shift R 转 90°。对准物件按 E 拿起，再按一次放回原位。X 收起，⌘ Z 撤销。</p>
+    <p>按 B 开始布置。点选物件，左键放下，按住右键拖动环顾。R 转 15°，Shift R 转 90°。对准物件按 E 拿起，再按一次放回原位。X 收起，V 选同款。⌘ Z 撤销，⇧ ⌘ Z 重做。</p>
+    <p>布置时按 Q 俯视整间屋子。拖动物件，或点击拿起再点一下放下。右键拖动或 WASD 平移，滚轮缩放。左侧吊灯图标可暂时隐藏灯罩。Esc 松手，再按 Q 回到原位。</p>
+    <p>G 打开图册，搜索款式或查看已摆放的物件。点图片进入试搭，拖动旋转，滚轮缩放。点心形收藏整套配色，也会随存档导出。</p>
+    <p>点「改造」再点家具，或指向它按 F，随时试换款式、材质和颜色。「用这一款」保存，Esc 取消。窗帘对准窗框，吊灯对准横梁或天花板。改造灯具时可以单独点灯或熄灯。按 H 挑选墙面、线脚与地面，可拖动画面查看。印花的花色和底色能分开调。</p>
     <p>物件发红表示此处放不下。桌子等家具移动时，上面的摆件一起移动。C 切换圣诞，M 静音，P 拍照。Esc 打开菜单。</p>
     <p><a href="./CREDITS.txt" target="_blank" rel="noopener noreferrer">素材与许可 ↗</a></p>
     </details>
