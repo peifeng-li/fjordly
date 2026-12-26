@@ -37,6 +37,10 @@ Fjordly  /  在峡湾等你
 
 主屋、厨房与浴室、粮仓、院景、家具和节日摆件由本项目用 Blender 脚本建模。外墙、室内和地形分别烘焙。图册缩略图从同一批模型生成。墙地、软装和包装纸共享自制印花分色图。蔷薇、风铃草、八瓣花、双色格纹、窄条纹、毛绒起伏、编绳、八角地砖和点心表面的气孔为程序化绘制。小幅风景和植物挂画由脚本生成。杯瓶与镜面效果由运行时着色器绘制。中文和西文字体使用设备上的系统字库，页面不分发字体文件。
 
+## 季节植物
+
+庭院落叶的折面和卷边在 `art/almanac.py` 中建模。叶缘、叶脉与斑点由同一脚本合成。桦树与花楸沿用本项目的枝叶图集。近处短枝、果簇与果柄由 `art/trees.py` 生成。`art/bark.py` 用两层不规则裂纹生成云杉鳞片状树皮的明暗和坡度，叠加在上表的木纹贴图上。春季的银莲花、獐耳细辛与毛茛由本项目在 `art/may.py` 中绘制近远两种精度的花冠、雄蕊、花粉和叶片。风吹、翻转、着地和变色均在本地计算。
+
 ## 峡湾
 
 - 高程来自 2026-12-25 获取的 [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/)，Mapzen / Tilezen，Terrarium，缩放级别 12。挪威地形数据 © Kartverket，[CC BY 4.0](https://www.kartverket.no/en/api-and-data/terms-of-use)。按 [Tilezen 数据来源与署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) 另列可能叠加的高纬度数据。ArcticDEM 的 DEM 由 DigitalGlobe, Inc. 影像制作，美国国家科学基金会资助项目为 1043681、1559691、1542736。EU-DEM 使用欧盟资助的 Copernicus 数据和信息。

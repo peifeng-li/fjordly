@@ -10,10 +10,10 @@
 <meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
 <link rel="icon" type="image/svg+xml" href="./hytte.svg">
 <title>在峡湾等你 · Fjordly</title>
-  <script type="module" crossorigin src="./assets/index-CEWYG_at.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-CHSpkIGU.js">
-  <link rel="modulepreload" crossorigin href="./assets/ambient-L8iEl5M_.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BBPXsWm9.css">
+  <script type="module" crossorigin src="./assets/index-BqS44Aiu.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-DXiyvji-.js">
+  <link rel="modulepreload" crossorigin href="./assets/ambient-D36_kbcW.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CUD3Mbs5.css">
 </head>
 <body data-mode="loading">
 <canvas id="world" aria-label="挪威峡湾小屋"></canvas>
@@ -28,6 +28,7 @@
 <header>
   <div class="brand"><span class="mark" data-icon="mark"></span><span class="logotype">Fjordly</span></div>
   <nav aria-label="常用操作">
+    <button id="season" title="切换季节 · T" aria-keyshortcuts="T"><i data-icon="sun"></i><span>夏天</span><kbd>T</kbd></button>
     <button class="season" id="jul" title="圣诞装饰 · C" aria-pressed="false"><i data-icon="fir"></i><span>圣诞</span><kbd>C</kbd></button>
     <button class="circle" id="sound" title="静音 · M" aria-label="静音"></button>
     <button class="circle" id="photo" title="保存照片 · P" aria-label="拍照" data-icon="camera"></button>
@@ -168,6 +169,7 @@
     <div class="row"><label for="time">时光</label><output id="when">黄昏</output></div>
     <input type="range" id="time" min="0" max="3" step=".01" value="2" aria-label="时间">
     <div class="marks"><button data-time="0">清晨</button><button data-time="1">白天</button><button data-time="2">黄昏</button><button data-time="3">夜晚</button></div>
+    <div class="row"><span>季节</span><div class="select" role="group" aria-label="季节"><button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn">秋</button><button data-season="winter">冬</button></div></div>
     <div class="row"><span>夜空</span><div class="select"><button data-sky="stars">星夜</button><button data-sky="lights">极光</button></div></div>
     <div class="row"><span>画质</span><div class="select"><button data-quality="low">低</button><button data-quality="medium">中</button><button data-quality="high">高</button></div></div>
     <div class="row"><span>圣诞装饰</span><button id="menuJul" class="toggle" role="switch" aria-label="圣诞装饰" aria-checked="false"></button></div>
@@ -204,7 +206,7 @@
         <dt>环顾</dt><dd>移动鼠标，未锁定时左键拖动。按住 <kbd>F</kbd> 俯身。</dd>
         <dt>拿放</dt><dd>对准小件按 <kbd>X</kbd> 拿放，<kbd>R</kbd> 旋转，<kbd>E</kbd> 放回原位。</dd>
         <dt>坐下</dt><dd>对准座椅按 <kbd>X</kbd>，空格或移动键起身。</dd>
-        <dt>看极光</dt><dd>在菜单选「极光」，到屋后看峡湾。<kbd>C</kbd> 开启圣诞，再按一次雪就化了。</dd>
+        <dt>四季</dt><dd><kbd>T</kbd> 换季，听春鸟、夏虫、秋雨与踏雪声。<kbd>C</kbd> 单独开关圣诞装饰。菜单选「极光」，去屋后看峡湾。</dd>
         <dt>拍照</dt><dd>按住 <kbd>Z</kbd> 拉近，<kbd>P</kbd> 保存照片。<kbd>M</kbd> 开关声音，<kbd>Esc</kbd> 打开菜单。</dd>
       </dl>
     </section>
