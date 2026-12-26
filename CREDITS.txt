@@ -31,11 +31,17 @@ Fjordly  /  在峡湾等你
 
 ## 镜中角色与衣橱
 
-角色的面部和手部使用了 [MakeHuman Community · MPFB 2](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 的 hm08 基础网格和 35 组变形数据。基础网格署名 Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。[随附图形资产的授权说明](https://github.com/makehumancommunity/mpfb2/blob/30c159e4632ce72a6c0c6ec9650987cf432608cc/LICENSE.md)将素材列为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。只读取网格与位移数据，不分发 MPFB 插件。发丝、眉睫、虹膜、肤色和雀斑、耳坠、服装裁片、织纹配色与表情组合由本项目制作。衣料复用上表的羊毛、针织和亚麻纹理。
+角色的面部和手部使用了 [MakeHuman Community · MPFB 2](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 的 hm08 基础网格和 58 组变形数据。基础网格署名 Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。[随附图形资产的授权说明](https://github.com/makehumancommunity/mpfb2/blob/30c159e4632ce72a6c0c6ec9650987cf432608cc/LICENSE.md)将素材列为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。只读取网格与位移数据，不分发 MPFB 插件。发丝、眉睫、虹膜、肤色和雀斑、耳坠、服装裁片、织纹配色与表情组合由本项目制作。衣料复用上表的羊毛、针织和亚麻纹理。
+
+脸部编辑参考 [MPFB 形态编辑](https://static.makehumancommunity.org/mpfb/docs/assets/creating_a_target.html)，眉毛、睫毛和服装的贴合方式参考 [MPFB 网格绑定](https://github.com/makehumancommunity/makehuman-static-website/blob/master/content/MPFB/Docs/rigging_mesh_assets.md)和 [MB-Lab 服装适配](https://github.com/animate1978/MB-Lab-docs/blob/master/docs/proxy.rst)。项目使用自行编写的网格细分、重心坐标插值和蒙皮逻辑。
 
 ## 建筑、家具与图案
 
 主屋、厨房与浴室、粮仓、院景、家具和节日摆件由本项目用 Blender 脚本建模。外墙、室内和地形分别烘焙。图册缩略图从同一批模型生成。墙地、软装和包装纸共享自制印花分色图。蔷薇、风铃草、八瓣花、双色格纹、窄条纹、毛绒起伏、编绳、八角地砖和点心表面的气孔为程序化绘制。小幅风景和植物挂画由脚本生成。杯瓶与镜面效果由运行时着色器绘制。中文和西文字体使用设备上的系统字库，页面不分发字体文件。
+
+## 窗台上的达拉木马
+
+这件摆件取材于瑞典达拉纳的木马工艺。参考 [Visit Dalarna 对雕刻和彩绘的介绍](https://www.visitdalarna.se/en/article/dala-horses) 和 [Nusnäs 木马实物](https://auctionet.com/sv/4784033-dalahast-bemalat-tra-hojd-77-cm-nils-olsson-nusnas-1900-tal)。轮廓由本项目在 `art/dala.py` 中雕刻，漆绘的玫瑰、鬃毛和缰绳由 `art/kurbits.py` 绘制，没有引入参考照片或第三方木马模型。
 
 ## 季节植物
 
