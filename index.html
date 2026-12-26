@@ -10,10 +10,10 @@
 <meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
 <link rel="icon" type="image/svg+xml" href="./hytte.svg">
 <title>在峡湾等你 · Fjordly</title>
-  <script type="module" crossorigin src="./assets/index-BpnHHQsR.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-D8PRtuXG.js">
-  <link rel="modulepreload" crossorigin href="./assets/ambient-BoMaJueb.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BSoBa1na.css">
+  <script type="module" crossorigin src="./assets/index-CEWYG_at.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CHSpkIGU.js">
+  <link rel="modulepreload" crossorigin href="./assets/ambient-L8iEl5M_.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BBPXsWm9.css">
 </head>
 <body data-mode="loading">
 <canvas id="world" aria-label="挪威峡湾小屋"></canvas>
@@ -40,8 +40,12 @@
   <p>炉火还暖着，桌上有两杯咖啡。</p>
   <button class="cta" id="start">走进小屋<i data-icon="arrow"></i></button>
 </main>
-<div id="foot"><span><kbd>W A S D</kbd> 移动</span><span>鼠标环顾</span><span><kbd>B</kbd> 布置</span><span><kbd>Esc</kbd> 菜单</span></div>
-<div id="hud"><span id="clock"><i data-icon="sun"></i><span>黄昏</span></span><span class="keys"><kbd>B</kbd> 布置 &nbsp; <kbd>Esc</kbd> 菜单</span></div>
+<div id="foot"><span><kbd>W A S D</kbd> 移动</span><span>鼠标环顾</span><span><kbd>X</kbd> 互动</span><span><kbd>B</kbd> 布置</span><span><kbd>Esc</kbd> 菜单</span></div>
+<div id="hud"><span id="clock"><i data-icon="sun"></i><span>黄昏</span></span><span id="area"></span><span class="keys"><span id="seatKey" hidden><kbd>空格</kbd> 起身 &nbsp; </span><kbd>X</kbd> 互动 &nbsp; <kbd>B</kbd> 布置 &nbsp; <kbd>Esc</kbd> 菜单</span></div>
+<div id="action" role="status" aria-live="polite" hidden>
+  <div id="cue"><img id="heldThumb" alt="" hidden><kbd id="cueKey">X</kbd><span id="verb"></span><span id="subject"></span></div>
+  <span id="actionHelp"></span>
+</div>
 <aside id="overhead" aria-label="布置视角">
   <button id="overlook" aria-pressed="false" title="在俯视与第一人称间切换 · Q"><i data-icon="plan"></i><span>俯视布置</span><kbd>Q</kbd></button>
   <div id="places" role="group" aria-label="俯视范围">
@@ -121,8 +125,42 @@
   </section>
   <footer><button id="resetPaint">恢复原款</button><button id="cancelPaint">取消</button><button id="savePaint"><span>用这一款</span><i data-icon="tick"></i></button></footer>
 </aside>
+<aside id="closet" role="dialog" aria-modal="true" aria-labelledby="closetTitle" hidden>
+  <div id="closetWait" role="status"><i data-icon="hanger"></i>正在打开衣橱…</div>
+  <div id="fittingTools">
+    <div class="atelierMark"><i data-icon="mark"></i><span class="logotype">Fjordly</span></div>
+    <div class="lookTools">
+      <button data-pose="face" aria-pressed="true">近景</button>
+      <button data-pose="outfit" aria-pressed="false">全身</button>
+      <span></span>
+      <button id="poseWalk" aria-pressed="false" hidden>试走</button>
+      <div class="poseHelp">拖动转身　·　滚轮缩放</div>
+      <button id="poseFront" title="回到正面" aria-label="回到正面"><i data-icon="spin"></i></button>
+      <button id="posePhoto" title="保存人像 · P" aria-label="保存人像"><i data-icon="camera"></i></button>
+    </div>
+  </div>
+  <section id="closetDesk">
+    <div class="closetTitleLine">
+      <div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; GARDEROBE</div><h2 id="closetTitle">我的衣橱</h2></div>
+      <button id="keepLook" class="round" title="收藏当前造型" aria-label="收藏当前造型" aria-pressed="false"><i data-icon="heart"></i></button>
+      <button id="exitCloset" class="round" title="取消 · Esc" aria-label="取消试穿"><i data-icon="close"></i></button>
+    </div>
+    <div class="dressTabs" role="group" aria-label="衣橱分类">
+      <button data-desk="face">捏脸</button>
+      <button data-desk="hair">发型</button>
+      <button data-desk="clothes">穿搭</button>
+      <button data-desk="book">收藏</button>
+    </div>
+    <div id="wardrobeBody"></div>
+    <footer>
+      <button id="resetLook">恢复原样</button>
+      <button id="discardLook">取消</button>
+      <button id="saveLook">用这个造型 <i data-icon="tick"></i></button>
+    </footer>
+  </section>
+</aside>
 <aside id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
-  <div class="panel">
+  <div class="panel" id="settings">
     <div class="panelHead"><div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; HYTTE</div><h2 id="menuTitle">歇一会儿</h2></div>
       <button id="menuPhoto" class="round" title="保存照片 · P" aria-label="保存照片" data-icon="camera"></button>
       <button id="close" class="round" aria-label="关闭菜单" data-icon="close"></button>
@@ -130,26 +168,102 @@
     <div class="row"><label for="time">时光</label><output id="when">黄昏</output></div>
     <input type="range" id="time" min="0" max="3" step=".01" value="2" aria-label="时间">
     <div class="marks"><button data-time="0">清晨</button><button data-time="1">白天</button><button data-time="2">黄昏</button><button data-time="3">夜晚</button></div>
+    <div class="row"><span>夜空</span><div class="select"><button data-sky="stars">星夜</button><button data-sky="lights">极光</button></div></div>
     <div class="row"><span>画质</span><div class="select"><button data-quality="low">低</button><button data-quality="medium">中</button><button data-quality="high">高</button></div></div>
     <div class="row"><span>圣诞装饰</span><button id="menuJul" class="toggle" role="switch" aria-label="圣诞装饰" aria-checked="false"></button></div>
     <div class="row"><span>环境声</span><button id="menuSound" class="toggle" role="switch" aria-label="环境声" aria-checked="true"></button></div>
     <div class="divider"></div>
+    <button id="menuCloset"><i data-icon="hanger"></i>我的衣橱 <small>捏脸 · 试穿</small><kbd>I</kbd><i data-icon="right"></i></button>
     <div class="row"><span>小屋布置</span><small id="saved">自动保存在这台设备上</small></div>
     <div class="files"><button id="saveOut"><i data-icon="down"></i>导出存档</button><button id="saveIn"><i data-icon="up"></i>导入存档</button></div>
     <input type="file" accept=".json,application/json" id="file" hidden>
     <div class="files secondary"><button id="backToGate">回到院门</button><button id="reset">重置布置</button></div>
     <div id="confirmation" hidden><p id="question"></p><button id="never">取消</button><button id="yes">确认</button></div>
-    <details><summary>操作说明</summary>
-    <p>WASD 移动，Shift 快走，鼠标环顾。门会自动开合。鼠标未锁定时，按住鼠标拖动环顾。</p>
-    <p>按 B 开始布置。点选物件，左键放下，按住右键拖动环顾。R 转 15°，Shift R 转 90°。对准物件按 E 拿起，再按一次放回原位。X 收起，V 选同款。⌘ Z 撤销，⇧ ⌘ Z 重做。</p>
-    <p>布置时按 Q 俯视整间屋子。拖动物件，或点击拿起再点一下放下。右键拖动或 WASD 平移，滚轮缩放。左侧吊灯图标可暂时隐藏灯罩。Esc 松手，再按 Q 回到原位。</p>
-    <p>G 打开图册，搜索款式或查看已摆放的物件。点图片进入试搭，拖动旋转，滚轮缩放。点心形收藏整套配色，也会随存档导出。</p>
-    <p>点「改造」再点家具，或指向它按 F，随时试换款式、材质和颜色。「用这一款」保存，Esc 取消。窗帘对准窗框，吊灯对准横梁或天花板。改造灯具时可以单独点灯或熄灯。按 H 挑选墙面、线脚与地面，可拖动画面查看。印花的花色和底色能分开调。</p>
-    <p>物件发红表示此处放不下。桌子等家具移动时，上面的摆件一起移动。C 切换圣诞，M 静音，P 拍照。Esc 打开菜单。</p>
-    <p><a href="./CREDITS.txt" target="_blank" rel="noopener noreferrer">素材与许可 ↗</a></p>
-    </details>
+    <button id="showGuide" aria-controls="guide">操作说明 <small>散步 · 互动 · 布置 · 改造 · 衣橱</small><i data-icon="right"></i></button>
     <button class="cta resume" id="resume">继续散步<i data-icon="arrow"></i></button>
   </div>
+  <section class="panel" id="guide" aria-labelledby="guideTitle" hidden>
+    <div class="panelHead">
+      <div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; HÅNDBOK</div><h2 id="guideTitle">操作说明</h2></div>
+      <button id="guideClose" class="round" aria-label="关闭说明，返回菜单" data-icon="close"></button>
+    </div>
+    <div role="tablist" aria-label="操作分类">
+      <button role="tab" id="guideWalk" aria-controls="walkTips">散步</button>
+      <button role="tab" id="guideLife" aria-controls="lifeTips">互动</button>
+      <button role="tab" id="guideBuild" aria-controls="buildTips">布置</button>
+      <button role="tab" id="guideStyle" aria-controls="styleTips">改造</button>
+      <button role="tab" id="guideLook" aria-controls="lookTips">衣橱</button>
+    </div>
+    <section role="tabpanel" id="walkTips" aria-labelledby="guideWalk" hidden>
+      <div class="guideLead"><img data-piece="Jam" alt=""><div>
+        <h3>去粮仓拿一罐果酱</h3>
+        <p>主屋左边的挪威粮仓叫 stabbur，架在石墩上。走上台阶，门会自动打开。</p>
+      </div></div>
+      <dl>
+        <dt>走动</dt><dd><kbd>WASD</kbd> 移动，按住 <kbd>Shift</kbd> 快走。</dd>
+        <dt>环顾</dt><dd>移动鼠标，未锁定时左键拖动。按住 <kbd>F</kbd> 俯身。</dd>
+        <dt>拿放</dt><dd>对准小件按 <kbd>X</kbd> 拿放，<kbd>R</kbd> 旋转，<kbd>E</kbd> 放回原位。</dd>
+        <dt>坐下</dt><dd>对准座椅按 <kbd>X</kbd>，空格或移动键起身。</dd>
+        <dt>看极光</dt><dd>在菜单选「极光」，到屋后看峡湾。<kbd>C</kbd> 开启圣诞，再按一次雪就化了。</dd>
+        <dt>拍照</dt><dd>按住 <kbd>Z</kbd> 拉近，<kbd>P</kbd> 保存照片。<kbd>M</kbd> 开关声音，<kbd>Esc</kbd> 打开菜单。</dd>
+      </dl>
+    </section>
+    <section role="tabpanel" id="lifeTips" aria-labelledby="guideLife" hidden>
+      <div class="guideLead"><img data-piece="Cat" alt=""><div>
+        <h3>和炉边的猫打个招呼</h3>
+        <p>对准猫咪按 <kbd>X</kbd> 摸摸，<kbd>E</kbd> 抱起。再按 <kbd>E</kbd> 送它回原处。</p>
+      </div></div>
+      <dl>
+        <dt>窗帘</dt><dd>在屋里对准窗帘或窗户正中，按 <kbd>X</kbd> 开合。</dd>
+        <dt>冰箱</dt><dd>对准上下任一扇门按 <kbd>X</kbd>。按住 <kbd>F</kbd> 俯身，按 <kbd>X</kbd> 在搁板上拿放食物。</dd>
+        <dt>水龙头</dt><dd>对准水槽、洗脸盆或浴缸，<kbd>X</kbd> 开关水，<kbd>E</kbd> 塞住排水口或放水。</dd>
+        <dt>火炉</dt><dd>对准柴架或柴棚按 <kbd>X</kbd> 取柴，对准炉门按 <kbd>X</kbd> 添柴。送入前按 <kbd>E</kbd> 放回。空手时 <kbd>X</kbd> 开合炉门。</dd>
+        <dt>灯具</dt><dd><kbd>X</kbd> 点亮或熄灭。按 <kbd>E</kbd> 可拿起台灯、烛台和提灯。</dd>
+      </dl>
+    </section>
+    <section role="tabpanel" id="buildTips" aria-labelledby="guideBuild" hidden>
+      <div class="guideLead"><img data-piece="Coffee" alt=""><div>
+        <h3>把餐桌挪到窗边</h3>
+        <p>按 <kbd>B</kbd> 开始布置。移动桌子时，桌上的咖啡和肉桂卷会跟着走。</p>
+      </div></div>
+      <dl>
+        <dt>选物件</dt><dd>滚轮切换物件，<kbd>1</kbd> 室内、<kbd>2</kbd> 院子、<kbd>3</kbd> 节日。先按 <kbd>C</kbd> 开启圣诞，才能使用节日物件。</dd>
+        <dt>放下</dt><dd>右键拖动环顾，左键放下。预览变红时换个位置。<kbd>R</kbd> 转 15°，<kbd>Shift R</kbd> 转 90°。</dd>
+        <dt>已摆放</dt><dd><kbd>E</kbd> 拿起，再按一次放回原位。<kbd>V</kbd> 选同款。布置时按 <kbd>X</kbd> 收起物件。</dd>
+        <dt>俯视</dt><dd><kbd>Q</kbd> 切换俯视，拖动家具，滚轮缩放。右键拖动或 <kbd>WASD</kbd> 平移。<kbd>Esc</kbd> 松手。</dd>
+        <dt>撤销</dt><dd><kbd>⌘ Z</kbd> 撤销，<kbd>⇧ ⌘ Z</kbd> 重做。再按 <kbd>B</kbd> 回到散步。</dd>
+      </dl>
+    </section>
+    <section role="tabpanel" id="styleTips" aria-labelledby="guideStyle" hidden>
+      <div class="guideLead"><img data-piece="Wing" alt=""><div>
+        <h3>给扶手椅换块格纹布</h3>
+        <p>布置时指向椅子按 <kbd>F</kbd>，先试试给木架刷漆，再为椅背选一块喜欢的布。</p>
+      </div></div>
+      <dl>
+        <dt>款式</dt><dd>也可点「改造」再点家具。选好后点「用这一款」，<kbd>Esc</kbd> 放弃改动。</dd>
+        <dt>图册</dt><dd>布置时按 <kbd>G</kbd> 搜索家具或查看已摆放的物件。点图片试搭，拖动旋转，滚轮缩放。</dd>
+        <dt>收藏</dt><dd>点爱心记下整套搭配。同一把椅子的不同配色可以分别收藏。</dd>
+        <dt>墙地</dt><dd>按 <kbd>H</kbd> 选择墙面、线脚或地面。印花的花色与底色可以分开调。</dd>
+        <dt>挂放</dt><dd>窗帘对准窗框，吊灯对准横梁或天花板。俯视时点吊灯图标可暂时隐藏灯罩。</dd>
+      </dl>
+    </section>
+    <section role="tabpanel" id="lookTips" aria-labelledby="guideLook" hidden>
+      <div class="guideLead"><img data-piece="Bear" alt=""><div>
+        <h3>抱着小熊拍张合影</h3>
+        <p>散步时对准床上的小熊按 <kbd>X</kbd>，带它去浴室的镜子前，按 <kbd>P</kbd> 合影。</p>
+      </div></div>
+      <dl>
+        <dt>找镜子</dt><dd>厨房推拉门后是浴室。空手对镜子按 <kbd>X</kbd>，或直接按 <kbd>I</kbd> 打开衣橱。</dd>
+        <dt>捏脸</dt><dd>拖动滑块调整五官和笑意。换一款发型，再试试眼镜或耳坠。</dd>
+        <dt>试穿</dt><dd>拖动人像或按左右方向键转身。切换到「全身」，点「试走」看看衣服动起来的样子。</dd>
+        <dt>收藏</dt><dd>爱心能记下六套搭配。点「用这个造型」保存，按 <kbd>Esc</kbd> 放弃试穿。</dd>
+        <dt>换设备</dt><dd>在菜单里导出存档，带上你的造型和房间布置，在另一台电脑上导入。</dd>
+      </dl>
+    </section>
+    <footer><button id="guideBack"><i data-icon="left"></i>返回菜单 <kbd>Esc</kbd></button>
+      <a href="./CREDITS.txt" target="_blank" rel="noopener noreferrer">素材与许可 ↗</a>
+    </footer>
+  </section>
 </aside>
 </body>
 </html>
