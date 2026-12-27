@@ -2,6 +2,8 @@ Fjordly  /  在峡湾等你
 
 # 素材与许可
 
+加载页的四季影像由本项目的游戏场景在同一机位拍摄，使用下列建筑、材质与天空。小屋线稿和天气动画为本项目绘制。
+
 ## 扫描材质和天空
 
 以下原始贴图与 HDRI 来自 [Poly Haven](https://polyhaven.com/license)，许可均为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。仅分发经 Blender 重新配色、重制亮度或重采样后的运行时资源。
@@ -24,6 +26,8 @@ Fjordly  /  在峡湾等你
 
 - [Backyard POV](https://github.com/RezAIT00/agent-demos/tree/main/prompts/backyard-pov) 的米制坐标、脚本化搭建、分机位复查流程。
 - [EZ-Tree](https://github.com/dgreenheck/ez-tree)（MIT）树枝层次与叶簇方向，[Three.js Water](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/objects/Water.js)（MIT）水面反射。[Windcrest](https://github.com/kloserock97-tech/windcrest) 仅作草簇和风的思路参考，未使用其源码或资产。
+- 双尖艇的轮廓、宽船板和搭接方式参考维京船博物馆的 [Anne Stine](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/anne-stine)。两种船型、木桨和铜件由本项目建模，未复制馆藏照片、图纸或模型。
+- 涉水交互参考 [cheapwater](https://github.com/mqnc/cheapwater)（MIT）用法线变化扰动倒影的思路。岸线、水深、脚步波与飞沫由本项目实现，没有引入其源码或模型。
 - 家居编辑参考 [OpenPlan3D](https://github.com/laanlabs/openPlan3D)（MIT）中的房间分类、家具调整，以及 [Three.js Configurators](https://github.com/1MrHad1/threejs-configurators)（MIT）按部件选择木纹和织物的做法。未引入这些项目的代码、模型或贴图。布料印花和藤编起伏在 Blender 中生成，用上表的 CC0 亚麻及木材提供底纹。
 - 渲染使用 [Three.js](https://github.com/mrdoob/three.js)（MIT）及其 GLTFLoader、HDRLoader、Meshopt 解码器。压缩使用 [meshoptimizer](https://github.com/zeux/meshoptimizer)（MIT）及 [glTF Transform](https://gltf-transform.dev/)（MIT）。
 - 开发工具包括 Blender / Cycles、Vite、Playwright、Sharp，仅在开发时使用。木屋与院景模型、室内道具、猫的虎斑纹、玫瑰彩绘、地毯纹样和交互在本项目制作。环境声由 Web Audio 合成，没有外部音乐或采样。
