@@ -10,16 +10,17 @@
 <meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiByeD0iMTciIGZpbGw9IiNmM2U5ZDQiLz48cGF0aCBmaWxsPSIjODQ0NDNhIiBkPSJNMTMgMzFMMzMgMTVMNTIgMzFWNTFIMTNaIi8+PHBhdGggc3Ryb2tlPSIjNTM2MzUzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIGQ9Ik03IDMzTDMzIDEyTDU3IDMzIi8+PHBhdGggc3Ryb2tlPSIjZjNlOWQ0IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yNCAzMmgxN3YxM0gyNHpNMzMgMzJ2MTNNMjQgMzhoMTciIGZpbGw9IiNiMzhlNTUiLz48L3N2Zz4K">
 <title>在峡湾等你 · Fjordly</title>
-  <script type="module" crossorigin src="./assets/index-Bf3eFLlv.js"></script>
+  <script type="module" crossorigin src="./assets/index-_tdjk-oe.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-586H12IE.js">
   <link rel="modulepreload" crossorigin href="./assets/ambient-RqZpgeFb.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C0w8fCiG.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BXEZ-VcH.css">
 </head>
 <body data-mode="loading">
 <canvas id="world" aria-label="挪威峡湾小屋"></canvas>
 <div id="shade"></div>
 <section id="loading" aria-label="正在准备小屋">
   <video id="openingMotion" aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none"></video>
+  <div class="openingMark">
   <svg class="arrival" viewBox="0 0 460 202" aria-hidden="true">
     <defs>
       <g id="spruceInk" stroke-width="1.3">
@@ -67,6 +68,7 @@
   <span id="loadText">正把炉火点起来</span>
   <div class="arrivalMeter"><div class="track" aria-hidden="true"><span id="fill"></span></div><output id="percent" aria-label="小屋加载进度" aria-live="off">0%</output></div>
   <button id="retry" hidden>重新加载</button>
+  </div>
 </section>
 <header>
   <div class="brand"><span class="mark" data-icon="mark"></span><span class="logotype">Fjordly</span></div>
@@ -214,12 +216,8 @@
       <button id="menuPhoto" class="round" title="保存照片 · P" aria-label="保存照片" data-icon="camera"></button>
       <button id="close" class="round" aria-label="关闭菜单" data-icon="close"></button>
     </div>
-    <div id="sectionTabs" role="tablist" aria-label="小屋菜单">
-      <button role="tab" id="viewTab" aria-selected="true" aria-controls="scenery">时间与天气</button>
-      <button role="tab" id="optionsTab" aria-selected="false" tabindex="-1" aria-controls="preferences">设置与存档</button>
-    </div>
-    <div id="settingPages">
-      <section id="scenery" role="tabpanel" aria-labelledby="viewTab">
+    <div id="settingsBody">
+      <section id="scenery" aria-label="时光与风景">
         <div class="row" id="timeLine">
           <label for="time">时光</label>
           <output id="when" for="time">黄昏</output>
@@ -241,11 +239,11 @@
             <button data-weather="fog"><i data-icon="fog"></i>起雾</button>
           </div>
         </div>
-        <div class="row"><span>夜空</span><div class="select"><button data-sky="stars">星夜</button><button data-sky="lights">极光</button></div></div>
+        <div class="row"><span>夜空</span><div class="select" role="group" aria-label="夜空"><button data-sky="stars">星夜</button><button data-sky="lights">极光</button></div></div>
         <div class="row"><span>圣诞装饰 <kbd>C</kbd></span><button id="menuJul" aria-keyshortcuts="C" class="toggle" role="switch" aria-label="圣诞装饰" aria-checked="false"></button></div>
       </section>
-      <section id="preferences" role="tabpanel" aria-labelledby="optionsTab" inert>
-        <div class="row"><span>画质</span><div class="select"><button data-quality="low">低</button><button data-quality="medium">中</button><button data-quality="high">高</button></div></div>
+      <section id="preferences" aria-label="画面与声音">
+        <div class="row"><span>画质</span><div class="select" role="group" aria-label="画质"><button data-quality="low">低</button><button data-quality="medium">中</button><button data-quality="high">高</button></div></div>
         <div class="row"><span>环境声</span>
           <div id="rainMix">
             <label for="rainLevel">雨声</label>
@@ -254,16 +252,21 @@
           </div>
           <button id="menuSound" class="toggle" role="switch" aria-label="环境声" aria-checked="true"></button>
         </div>
-        <div class="divider"></div>
-        <div class="row"><span>小屋布置</span><small id="saved">自动保存在这台设备上</small></div>
+      </section>
+      <section id="preservation" aria-label="小屋存档">
+        <div class="row"><span>小屋存档</span><small id="saved">自动保存在这台设备上</small></div>
         <div class="files"><button id="saveOut"><i data-icon="down"></i>导出存档</button><button id="saveIn"><i data-icon="up"></i>导入存档</button></div>
         <input type="file" accept=".json,application/json" id="file" hidden>
         <div class="files secondary"><button id="backToGate">回到院门</button><button id="reset">重置布置</button></div>
       </section>
     </div>
-    <div id="confirmation" hidden><p id="question"></p><button id="never">取消</button><button id="yes">确认</button></div>
-    <button id="menuCloset"><i data-icon="hanger"></i>我的衣橱 <small>捏脸 · 试穿</small><kbd>I</kbd><i data-icon="right"></i></button>
-    <button id="showGuide" aria-controls="guide">操作说明 <small>散步 · 互动 · 布置 · 改造 · 衣橱</small><i data-icon="right"></i></button>
+    <div id="confirmation" role="group" aria-labelledby="question" hidden>
+      <p id="question"></p><button id="never">取消</button><button id="yes">确认</button>
+    </div>
+    <div id="menuLinks">
+      <button id="menuCloset" title="捏脸与试穿 · I" aria-keyshortcuts="I"><i data-icon="hanger"></i>我的衣橱<kbd>I</kbd></button>
+      <button id="showGuide" aria-controls="guide"><i data-icon="book"></i>操作说明<i data-icon="right"></i></button>
+    </div>
     <button class="cta resume" id="resume">继续散步<i data-icon="arrow"></i></button>
   </div>
   <section class="panel" id="guide" aria-labelledby="guideTitle" hidden>
@@ -361,7 +364,7 @@
         <dt>身形</dt><dd>拖动滑杆微调身高、肩宽和腿长。<br>衣服会跟着变，试走时也能调整。</dd>
         <dt>试穿</dt><dd>拖动人像或按左右方向键转身。<br>切到「全身」，点「试走」看看衣服怎么动。</dd>
         <dt>收藏</dt><dd>点爱心，最多记住六套搭配。<br>点「用这个造型」保存，按 <kbd>Esc</kbd> 放弃试穿。</dd>
-        <dt>换设备</dt><dd>在「设置与存档」导出，再到新电脑导入。<br>你的造型和房间布置都会保留。</dd>
+        <dt>换设备</dt><dd>在菜单的「小屋存档」中导出，再到新电脑导入。<br>你的造型和房间布置都会保留。</dd>
       </dl>
     </section>
     <footer><button id="guideBack"><i data-icon="left"></i>返回菜单 <kbd>Esc</kbd></button>
