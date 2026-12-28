@@ -10,79 +10,70 @@
 <meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiByeD0iMTciIGZpbGw9IiNmM2U5ZDQiLz48cGF0aCBmaWxsPSIjODQ0NDNhIiBkPSJNMTMgMzFMMzMgMTVMNTIgMzFWNTFIMTNaIi8+PHBhdGggc3Ryb2tlPSIjNTM2MzUzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIGQ9Ik03IDMzTDMzIDEyTDU3IDMzIi8+PHBhdGggc3Ryb2tlPSIjZjNlOWQ0IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yNCAzMmgxN3YxM0gyNHpNMzMgMzJ2MTNNMjQgMzhoMTciIGZpbGw9IiNiMzhlNTUiLz48L3N2Zz4K">
 <title>在峡湾等你 · Fjordly</title>
-  <script type="module" crossorigin src="./assets/index-Cj2NLGrR.js"></script>
+  <script type="module" crossorigin src="./assets/index-CilCngcE.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-586H12IE.js">
   <link rel="modulepreload" crossorigin href="./assets/ambient-RqZpgeFb.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-SGN-qs09.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DhSDireY.css">
 </head>
 <body data-mode="loading">
 <canvas id="world" aria-label="挪威峡湾小屋"></canvas>
 <div id="shade"></div>
 <section id="loading" aria-label="正在准备小屋">
-  <div class="arrivalViews" aria-hidden="true">
-    <div class="seasonStill mist"></div>
-    <div class="seasonStill meadow"></div>
-    <div class="seasonStill shower"></div>
-    <div class="seasonStill flurry"></div>
-  </div>
-  <div class="welcomeSign">
-    <div class="logotype">Fjordly</div>
-    <svg class="arrival" viewBox="0 0 460 202" aria-hidden="true">
-      <defs>
-        <g id="spruceInk" stroke-width="1.3">
-          <path d="M0 0V85M0 3l-4 14 4-4 5 6-4-12m-2 7-9 14 7-4-5 8 6-4 10 5-8-13m-3 11-11 14 7-3-4 7 11-7 13 7-5-10 4 2-9-12m-10 17-10 15 9-4-3 6 10-4 10 3-6-8 10 2-8-12M-8 63l-10 13 11-5-4 6 11-6 14 5-5-8 10 4-11-14"/>
-        </g>
-        <g id="sashInk">
-          <path d="M0 0h37v37H0z" fill="#29352f"/><path d="M-3 0h43M-3 37h43m-38 2h32"/>
-          <path d="M3 3h31v31H3zM18.5 3v31M3 13h31M3 24h31" stroke-width="1.15"/>
-        </g>
-        <g id="lightInk" fill="#f5d296" stroke="none">
-          <rect x="3.7" y="3.6" width="14" height="8.7"/><rect x="19.2" y="3.6" width="14" height="8.7"/>
-          <rect x="3.7" y="13.7" width="14" height="9.5"/><rect x="19.2" y="13.7" width="14" height="9.5"/>
-          <rect x="3.7" y="24.7" width="14" height="8.5"/><rect x="19.2" y="24.7" width="14" height="8.5"/>
-          <circle cx="18.5" cy="18" r="41" fill="url(#arrivalGlow)"/>
-          <path d="M18.5 3v31M3 13h31M3 24h31" stroke="#87623e" opacity=".85" stroke-width="1.45"/>
-        </g>
-        <radialGradient id="arrivalGlow">
-          <stop stop-color="#ffca79" stop-opacity=".63"/><stop offset="1" stop-color="#ffca79" stop-opacity="0"/>
-        </radialGradient>
-        <pattern id="planksInk" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M1 0v9" stroke-width=".8" opacity=".32"/></pattern>
-      </defs>
-      <g opacity=".43" stroke-width="1.1">
-        <path d="M8 122l21-14 24-10 17-14 8-1 18-17 16 7 11-5 30 21 19 6m36-8 27-18 27-25 17 12 21-21 8 6 8 3 19 18 6-1 27 24 16 8 14 13 15 5 11 8 22 7M266 71l13-15 8 8 14-26 2 13 8-2 11 18m15-4 14 26m-46-31 4 14m-211-3-4 14 10-5 14 12"/>
-        <path d="M12 146h61m331 0h35m-417 6h22m-8 5h29m328-4h32m-12 4h32"/>
+  <video id="openingMotion" aria-hidden="true" muted loop playsinline disablepictureinpicture preload="none"></video>
+  <svg class="arrival" viewBox="0 0 460 202" aria-hidden="true">
+    <defs>
+      <g id="spruceInk" stroke-width="1.3">
+        <path d="M0 0V85M0 3l-4 14 4-4 5 6-4-12m-2 7-9 14 7-4-5 8 6-4 10 5-8-13m-3 11-11 14 7-3-4 7 11-7 13 7-5-10 4 2-9-12m-10 17-10 15 9-4-3 6 10-4 10 3-6-8 10 2-8-12M-8 63l-10 13 11-5-4 6 11-6 14 5-5-8 10 4-11-14"/>
       </g>
-      <g opacity=".8"><use href="#spruceInk" transform="translate(78 70) scale(1.15)"/><use href="#spruceInk" transform="translate(48 110) scale(.71)"/><use href="#spruceInk" transform="translate(378 84)"/><use href="#spruceInk" transform="translate(406 116) scale(.62)"/></g>
-      <path d="M17 170q39-6 73-2l36-2h220l41 3 51 2m-392 5h63m-17 7h64m-24-8h24m138 3h60m27 1h17m-62 5h32m-186 2h29m-6 7h60m26-4h39" opacity=".6"/>
-      <path fill="#364239" d="M112 164V97h233v67zm33-89V47h17v28"/><path d="M143 47h21v-4h-21zm2 6h17m-17 7h17m-9-12v4m3 2v6" stroke-width="1.2"/>
-      <g class="chimneyInk" stroke-width="1.35"><path d="M153 37c8-10-31-12-14-25"/><path d="M154 37c6-12-17-10-11-20"/></g>
-      <path fill="#56604b" d="M93 101l29-33h213l28 33z"/>
-      <path d="M96 104h267m-249 0v58m4-57v57m221-57v57m4-57v57M98 162h257m-241 5h244m-227-4v4m192-4v4"/>
-      <path stroke-width="1" opacity=".85" d="M119 70l-1-7m5 5 3-5m6 5-1-4m12 4 1-6m27 6 1-4m12 4-1-7m6 7 4-8m13 8v-4m19 5-1-6m11 5 2-3m13 3v-5m15 5 1-6m19 6-2-6m7 6 3-7m15 7-1-4m24 4 2-7M109 96l8-10m12 6 4-6m23-10-4 8m12 8 3-4m29-12-2 4m78 10-1-6m19 12-2-4m19-14 4 6m14-6 5 8m8 7-2-3"/>
-      <path d="M119 106h219v55H119z" fill="#70443a" opacity=".74" stroke="none"/><path fill="url(#planksInk)" stroke="none" d="M119 105h219v56H119z"/>
-      <use href="#sashInk" x="136" y="112"/><use href="#sashInk" x="285" y="112"/>
-      <use class="lightWest" href="#lightInk" x="136" y="112"/><use class="lightEast" href="#lightInk" x="285" y="112"/>
-      <path fill="#3b4236" d="M174 103l55-30 56 30-2 6-54-28-53 28z"/>
-      <path fill="#533d32" d="M185 105l44-23 45 23z"/>
-      <path d="M188 106v58h5v-58m73 0v58h5v-58M182 107h94m-83 13 12-13m61 13-13-13m-42-2 18-17 17 17m-17-17v17"/>
-      <path fill="#2b3730" d="M211 162v-49h36v49"/><path d="M215 162v-45h28v45m-4-22h1M182 164h94m-74 6h55m-60 5h65m-70 5h75"/>
-      <path d="M200 122h5v8h-5zm54 0h5v8h-5z" stroke-width="1.2"/>
-      <g class="porchInk" stroke="none" fill="#ffdd99"><circle cx="202.5" cy="126" r="19" fill="url(#arrivalGlow)"/><circle cx="256.5" cy="126" r="19" fill="url(#arrivalGlow)"/><path d="M200 122h5v8h-5zm54 0h5v8h-5z"/></g>
-      <path d="M73 168l-4-7m8 6 1-9m2 10 6-5m279 5-1-8m4 8 4-8m3 8 4-5m-268 6-3-6m293 6 4-4" stroke-width="1.2"/>
-    </svg>
-    <span id="loadText">正把炉火点起来</span>
-    <div class="arrivalMeter"><div class="track" aria-hidden="true"><span id="fill"></span></div><output id="percent" aria-label="小屋加载进度" aria-live="off">0%</output></div>
-    <button id="retry" hidden>重新加载</button>
-  </div>
-  <div class="almanac" aria-hidden="true"><span>VÅR　春雾</span><span>SOMMER　夏暮</span><span>HØST　秋雨</span><span>VINTER　冬雪</span></div>
+      <g id="sashInk">
+        <path d="M0 0h37v37H0z" fill="#29352f"/><path d="M-3 0h43M-3 37h43m-38 2h32"/>
+        <path d="M3 3h31v31H3zM18.5 3v31M3 13h31M3 24h31" stroke-width="1.15"/>
+      </g>
+      <g id="lightInk" fill="#f5d296" stroke="none">
+        <rect x="3.7" y="3.6" width="14" height="8.7"/><rect x="19.2" y="3.6" width="14" height="8.7"/>
+        <rect x="3.7" y="13.7" width="14" height="9.5"/><rect x="19.2" y="13.7" width="14" height="9.5"/>
+        <rect x="3.7" y="24.7" width="14" height="8.5"/><rect x="19.2" y="24.7" width="14" height="8.5"/>
+        <circle cx="18.5" cy="18" r="41" fill="url(#arrivalGlow)"/>
+        <path d="M18.5 3v31M3 13h31M3 24h31" stroke="#87623e" opacity=".85" stroke-width="1.45"/>
+      </g>
+      <radialGradient id="arrivalGlow">
+        <stop stop-color="#ffca79" stop-opacity=".63"/><stop offset="1" stop-color="#ffca79" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="planksInk" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M1 0v9" stroke-width=".8" opacity=".32"/></pattern>
+    </defs>
+    <g opacity=".43" stroke-width="1.1">
+      <path d="M8 122l21-14 24-10 17-14 8-1 18-17 16 7 11-5 30 21 19 6m36-8 27-18 27-25 17 12 21-21 8 6 8 3 19 18 6-1 27 24 16 8 14 13 15 5 11 8 22 7M266 71l13-15 8 8 14-26 2 13 8-2 11 18m15-4 14 26m-46-31 4 14m-211-3-4 14 10-5 14 12"/>
+      <path d="M12 146h61m331 0h35m-417 6h22m-8 5h29m328-4h32m-12 4h32"/>
+    </g>
+    <g opacity=".8"><use href="#spruceInk" transform="translate(78 70) scale(1.15)"/><use href="#spruceInk" transform="translate(48 110) scale(.71)"/><use href="#spruceInk" transform="translate(378 84)"/><use href="#spruceInk" transform="translate(406 116) scale(.62)"/></g>
+    <path d="M17 170q39-6 73-2l36-2h220l41 3 51 2m-392 5h63m-17 7h64m-24-8h24m138 3h60m27 1h17m-62 5h32m-186 2h29m-6 7h60m26-4h39" opacity=".6"/>
+    <path fill="#364239" d="M112 164V97h233v67zm33-89V47h17v28"/><path d="M143 47h21v-4h-21zm2 6h17m-17 7h17m-9-12v4m3 2v6" stroke-width="1.2"/>
+    <g class="chimneyInk" stroke-width="1.35"><path d="M153 37c8-10-31-12-14-25"/><path d="M154 37c6-12-17-10-11-20"/></g>
+    <path fill="#56604b" d="M93 101l29-33h213l28 33z"/>
+    <path d="M96 104h267m-249 0v58m4-57v57m221-57v57m4-57v57M98 162h257m-241 5h244m-227-4v4m192-4v4"/>
+    <path stroke-width="1" opacity=".85" d="M119 70l-1-7m5 5 3-5m6 5-1-4m12 4 1-6m27 6 1-4m12 4-1-7m6 7 4-8m13 8v-4m19 5-1-6m11 5 2-3m13 3v-5m15 5 1-6m19 6-2-6m7 6 3-7m15 7-1-4m24 4 2-7M109 96l8-10m12 6 4-6m23-10-4 8m12 8 3-4m29-12-2 4m78 10-1-6m19 12-2-4m19-14 4 6m14-6 5 8m8 7-2-3"/>
+    <path d="M119 106h219v55H119z" fill="#70443a" opacity=".74" stroke="none"/><path fill="url(#planksInk)" stroke="none" d="M119 105h219v56H119z"/>
+    <use href="#sashInk" x="136" y="112"/><use href="#sashInk" x="285" y="112"/>
+    <use class="lightWest" href="#lightInk" x="136" y="112"/><use class="lightEast" href="#lightInk" x="285" y="112"/>
+    <path fill="#3b4236" d="M174 103l55-30 56 30-2 6-54-28-53 28z"/>
+    <path fill="#533d32" d="M185 105l44-23 45 23z"/>
+    <path d="M188 106v58h5v-58m73 0v58h5v-58M182 107h94m-83 13 12-13m61 13-13-13m-42-2 18-17 17 17m-17-17v17"/>
+    <path fill="#2b3730" d="M211 162v-49h36v49"/><path d="M215 162v-45h28v45m-4-22h1M182 164h94m-74 6h55m-60 5h65m-70 5h75"/>
+    <path d="M200 122h5v8h-5zm54 0h5v8h-5z" stroke-width="1.2"/>
+    <g class="porchInk" stroke="none" fill="#ffdd99"><circle cx="202.5" cy="126" r="19" fill="url(#arrivalGlow)"/><circle cx="256.5" cy="126" r="19" fill="url(#arrivalGlow)"/><path d="M200 122h5v8h-5zm54 0h5v8h-5z"/></g>
+    <path d="M73 168l-4-7m8 6 1-9m2 10 6-5m279 5-1-8m4 8 4-8m3 8 4-5m-268 6-3-6m293 6 4-4" stroke-width="1.2"/>
+  </svg>
+  <div class="logotype">Fjordly</div>
+  <span id="loadText">正把炉火点起来</span>
+  <div class="arrivalMeter"><div class="track" aria-hidden="true"><span id="fill"></span></div><output id="percent" aria-label="小屋加载进度" aria-live="off">0%</output></div>
+  <button id="retry" hidden>重新加载</button>
 </section>
 <header>
   <div class="brand"><span class="mark" data-icon="mark"></span><span class="logotype">Fjordly</span></div>
   <nav aria-label="常用操作">
-    <button class="season" id="jul" title="圣诞装饰 · C" aria-pressed="false"><i data-icon="fir"></i><span>圣诞</span><kbd>C</kbd></button>
-    <button class="circle" id="sound" title="静音 · M" aria-label="静音"></button>
-    <button class="circle" id="photo" title="保存照片 · P" aria-label="拍照" data-icon="camera"></button>
-    <button class="circle" id="pause" title="时间与设置 · Esc" aria-label="时间与设置" data-icon="settings"></button>
+    <button id="sound" title="静音 · M" aria-label="静音" aria-keyshortcuts="M"><i aria-hidden="true"></i><kbd>M</kbd></button>
+    <button id="photo" title="保存照片 · P" aria-label="拍照" aria-keyshortcuts="P"><i data-icon="camera"></i><kbd>P</kbd></button>
+    <button id="pause" title="时间与设置 · Esc" aria-label="时间与设置" aria-keyshortcuts="Escape"><i data-icon="settings"></i><kbd>Esc</kbd></button>
   </nav>
 </header>
 <main id="invitation">
@@ -95,7 +86,7 @@
   </div>
 </main>
 <div id="foot"><span><kbd>W A S D</kbd> 移动</span><span>鼠标环顾</span><span><kbd>X</kbd> 互动</span><span><kbd>B</kbd> 布置</span><span><kbd>Esc</kbd> 菜单</span></div>
-<div id="hud"><span id="clock"><i id="weather" aria-hidden="true"></i><span id="season">夏天</span><span>黄昏</span></span><span id="area"></span><span class="keys" id="walkKeys"><span id="seatKey" hidden><kbd>空格</kbd> 起身 &nbsp; </span><kbd>X</kbd> 互动 &nbsp; <kbd>B</kbd> 布置 &nbsp; <kbd>Esc</kbd> 菜单</span>
+<div id="hud"><span id="clock"><i id="weather" aria-hidden="true"></i><span id="season">夏天</span><span>黄昏</span></span><span id="area"></span><span class="keys" id="walkKeys"><span id="seatKey" hidden><kbd>空格</kbd> 起身 &nbsp; </span><kbd>X</kbd> 互动 &nbsp; <kbd>B</kbd> 布置</span>
   <span class="keys" id="oarKeys" hidden><kbd>W</kbd><kbd>S</kbd> 划桨　<kbd>A</kbd><kbd>D</kbd> 转向　<kbd>X</kbd> <span id="rowAction">回岸</span></span></div>
 <div id="action" role="status" aria-live="polite" hidden>
   <div id="cue"><img id="heldThumb" alt="" hidden><kbd id="cueKey">X</kbd><span id="verb"></span><span id="subject"></span></div>
@@ -229,7 +220,12 @@
     </div>
     <div id="settingPages">
       <section id="scenery" role="tabpanel" aria-labelledby="viewTab">
-        <div class="row"><label for="time">时光</label><output id="when">黄昏</output></div>
+        <div class="row" id="timeLine">
+          <label for="time">时光</label>
+          <output id="when" for="time">黄昏</output>
+          <small id="tempo" hidden>约 30 分钟一天</small>
+          <button id="autoTime" aria-pressed="false" aria-label="自动流转时间" title="游玩约 30 分钟过一天，夏天昼长，冬天夜长。暂停时停表，拖动滑块恢复手动"><i data-icon="spin"></i>自动</button>
+        </div>
         <input type="range" id="time" min="0" max="3" step=".01" value="2" aria-label="时间">
         <div class="marks"><button data-time="0">清晨</button><button data-time="1">白天</button><button data-time="2">黄昏</button><button data-time="3">夜晚</button></div>
         <div class="row"><span>季节</span><div class="select" role="group" aria-label="季节"><button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn">秋</button><button data-season="winter">冬</button></div></div>
@@ -246,7 +242,7 @@
           </div>
         </div>
         <div class="row"><span>夜空</span><div class="select"><button data-sky="stars">星夜</button><button data-sky="lights">极光</button></div></div>
-        <div class="row"><span>圣诞装饰</span><button id="menuJul" class="toggle" role="switch" aria-label="圣诞装饰" aria-checked="false"></button></div>
+        <div class="row"><span>圣诞装饰 <kbd>C</kbd></span><button id="menuJul" aria-keyshortcuts="C" class="toggle" role="switch" aria-label="圣诞装饰" aria-checked="false"></button></div>
       </section>
       <section id="preferences" role="tabpanel" aria-labelledby="optionsTab" inert>
         <div class="row"><span>画质</span><div class="select"><button data-quality="low">低</button><button data-quality="medium">中</button><button data-quality="high">高</button></div></div>
@@ -308,7 +304,7 @@
         <dt>拿放</dt><dd>对准小件按 <kbd>X</kbd> 拿放，<kbd>R</kbd> 旋转，<kbd>E</kbd> 放回原位。</dd>
         <dt>休息</dt><dd>对着椅子或床按 <kbd>X</kbd> 坐下或躺下。<br>小熊挡住时按空格。按空格或移动键起身。</dd>
         <dt>划船</dt><dd>在浅滩对准木舟，<kbd>X</kbd> 登船，<kbd>E</kbd> 改造。<br><kbd>W</kbd> 前划，<kbd>S</kbd> 倒划，<kbd>A</kbd> <kbd>D</kbd> 转向。<br><kbd>X</kbd> 回岸，途中再按一次或用移动键接手。</dd>
-        <dt>四季</dt><dd><kbd>T</kbd> 换季，<kbd>Y</kbd> 换天气，<kbd>C</kbd> 开关圣诞。<br>天气选「自动」会随季节变化。晴夜可见极光。</dd>
+        <dt>四季</dt><dd><kbd>T</kbd> 换季，<kbd>Y</kbd> 换天气，<kbd>C</kbd> 开关圣诞。<br>时间和天气可分别选「自动」。晴夜可见极光。</dd>
         <dt>拍照</dt><dd>按住 <kbd>Z</kbd> 拉近，<kbd>P</kbd> 拍照。<kbd>M</kbd> 静音，<kbd>Esc</kbd> 可调雨声。</dd>
       </dl>
     </section>
@@ -346,7 +342,7 @@
         <p>布置时指向椅子按 <kbd>F</kbd>。先给木架刷漆，<br>再为椅背选一块喜欢的布。</p>
       </div></div>
       <dl>
-        <dt>款式</dt><dd>也可点「改造」再点家具。<br>选好后点「用这一款」，<kbd>Esc</kbd> 放弃改动。</dd>
+        <dt>款式</dt><dd>也可点「改造」再点家具。烟管能单独配色。<br>选好后点「用这一款」，<kbd>Esc</kbd> 放弃改动。</dd>
         <dt>图册</dt><dd>散步时按 <kbd>G</kbd> 找同款，布置时按 <kbd>G</kbd> 搜索家具。<br>点图片拿起，点「改造」换色或改款。<br>室内和院子共用家居额度，节日物件单独计数。</dd>
         <dt>收藏</dt><dd>点爱心记下搭配。同款的不同配色可以分开存。</dd>
         <dt>墙地</dt><dd>按 <kbd>H</kbd> 选择墙面、线脚或地面。印花的花色与底色可以分开调。</dd>
@@ -362,7 +358,7 @@
         <dt>换衣</dt><dd>对衣柜按 <kbd>E</kbd>，或用 <kbd>X</kbd> 开柜，再对衣服按 <kbd>X</kbd>。</dd>
         <dt>梳妆</dt><dd>对浴室镜子按 <kbd>X</kbd>，也可按 <kbd>I</kbd> 打开衣橱。</dd>
         <dt>捏脸</dt><dd>拖动滑块调五官和笑意，再试发型、眼镜或耳坠。</dd>
-        <dt>身形</dt><dd>先试「小巧」「自然」或「舒展」。<br>再微调骨架、肩宽和腿长，衣服会跟着变。</dd>
+        <dt>身形</dt><dd>拖动滑杆微调身高、肩宽和腿长。<br>衣服会跟着变，试走时也能调整。</dd>
         <dt>试穿</dt><dd>拖动人像或按左右方向键转身。<br>切到「全身」，点「试走」看看衣服怎么动。</dd>
         <dt>收藏</dt><dd>点爱心，最多记住六套搭配。<br>点「用这个造型」保存，按 <kbd>Esc</kbd> 放弃试穿。</dd>
         <dt>换设备</dt><dd>在「设置与存档」导出，再到新电脑导入。<br>你的造型和房间布置都会保留。</dd>
