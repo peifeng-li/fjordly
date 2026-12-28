@@ -36,9 +36,11 @@ Fjordly  /  在峡湾等你
 
 ## 镜中角色与衣橱
 
-这一轮参考了日文项目 [VRoid 面部形态与表情](https://github.com/hinzka/52blendshapes-for-VRoid-face) 的局部表情分解、[pixiv 的视线控制](https://github.com/pixiv/three-vrm/blob/dev/packages/three-vrm-core/src/lookAt/VRMLookAt.ts) 以及韩文 [Naia 的眨眼与视线说明](https://github.com/nextain/naia-shell/issues/361)，并对照了 [VRM Avatar Maker](https://github.com/ffunch/vrm-avatar-maker) 与 [Avatar Studio](https://github.com/memoriesrohit/avatar-studio) 的写实换装方式。脸部调整、视线和角膜反光由本项目在 Blender、Three.js 里实现。未分发这些项目的源码、人物、发型或纹理。
+这一轮参考了日文项目 [VRoid 面部形态与表情](https://github.com/hinzka/52blendshapes-for-VRoid-face) 的局部表情分解、[pixiv 的视线控制](https://github.com/pixiv/three-vrm/blob/dev/packages/three-vrm-core/src/lookAt/VRMLookAt.ts) 以及韩文 [Naia 的眨眼与视线说明](https://github.com/nextain/naia-shell/issues/361)，并对照了 [VRM Avatar Maker](https://github.com/ffunch/vrm-avatar-maker) 与 [Avatar Studio](https://github.com/memoriesrohit/avatar-studio) 的写实换装方式。脸部调整、视线和角膜反光由本项目在 Blender、Three.js 里实现。未分发上述项目的源码。实际用到的人物素材如下。
 
-角色的面部和手部使用了 [MakeHuman Community · MPFB 2](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 的 hm08 基础网格和 58 组变形数据。基础网格署名 Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。[随附图形资产的授权说明](https://github.com/makehumancommunity/mpfb2/blob/30c159e4632ce72a6c0c6ec9650987cf432608cc/LICENSE.md)将素材列为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。只读取网格与位移数据，不分发 MPFB 插件。发丝、眉睫、虹膜、肤色和雀斑、耳坠、服装裁片、织纹配色与表情组合由本项目制作。衣料复用上表的羊毛、针织和亚麻纹理。
+角色的面部和手部使用了 [MakeHuman Community · MPFB 2](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 的 hm08 基础网格和 58 组变形数据。基础网格署名 Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。[随附图形资产的授权说明](https://github.com/makehumancommunity/mpfb2/blob/30c159e4632ce72a6c0c6ec9650987cf432608cc/LICENSE.md)将素材列为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。只读取网格与位移数据，不分发 MPFB 插件。半扎长发等六款发型、眉睫、虹膜、肤色调节和雀斑、耳坠、服装裁片、织纹配色与表情组合由本项目制作。衣料复用上表的羊毛、针织和亚麻纹理。
+
+另使用 [ffunch 整理的 VRM Avatar Maker 资产](https://github.com/ffunch/vrm-avatar-maker/blob/1435345c66da752e0e7a3b6cbae2c09bb1766c98/ASSETS.md) 中两项 MakeHuman 社区的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 图形素材。东亚成年女性肤色图 `skin_young_asian_female.jpg` 仅取面部，按 hm08 的 UV 重新投影，融入五官与肤色可调的贴图。MRT 创作的 *Bob, curled with bangs*（`toigo_curled_under_bob_with_bangs`）按原网格与绑定数据贴合头部，重做发梢、发束和染色材质，用于「内扣齐刘海」。原始素材只参与本地建模，网页使用合并后的角色和面部贴图。
 
 脸部编辑参考 [MPFB 形态编辑](https://static.makehumancommunity.org/mpfb/docs/assets/creating_a_target.html)，眉毛、睫毛和服装的贴合方式参考 [MPFB 网格绑定](https://github.com/makehumancommunity/makehuman-static-website/blob/master/content/MPFB/Docs/rigging_mesh_assets.md)和 [MB-Lab 服装适配](https://github.com/animate1978/MB-Lab-docs/blob/master/docs/proxy.rst)。项目使用自行编写的网格细分、重心坐标插值和蒙皮逻辑。
 
