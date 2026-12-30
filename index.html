@@ -10,10 +10,10 @@
 <meta name="description" content="峡湾边的红木屋，窗台上的烛光，还有两杯刚煮好的咖啡。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiByeD0iMTciIGZpbGw9IiNmM2U5ZDQiLz48cGF0aCBmaWxsPSIjODQ0NDNhIiBkPSJNMTMgMzFMMzMgMTVMNTIgMzFWNTFIMTNaIi8+PHBhdGggc3Ryb2tlPSIjNTM2MzUzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIGQ9Ik03IDMzTDMzIDEyTDU3IDMzIi8+PHBhdGggc3Ryb2tlPSIjZjNlOWQ0IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0yNCAzMmgxN3YxM0gyNHpNMzMgMzJ2MTNNMjQgMzhoMTciIGZpbGw9IiNiMzhlNTUiLz48L3N2Zz4K">
 <title>在峡湾等你 · Fjordly</title>
-  <script type="module" crossorigin src="./assets/index-DMhj3PaC.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-586H12IE.js">
-  <link rel="modulepreload" crossorigin href="./assets/ambient-CsRkkFPH.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CrDqkbTc.css">
+  <script type="module" crossorigin src="./assets/index-DA782mQz.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-B72ng3Ij.js">
+  <link rel="modulepreload" crossorigin href="./assets/ambient-BuVlHX8J.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DgNUyfa6.css">
 </head>
 <body data-mode="loading">
 <canvas id="world" aria-label="挪威峡湾小屋"></canvas>
@@ -123,7 +123,7 @@
     <button id="browse" aria-haspopup="dialog" title="挑选、试搭与收藏 · G"><i data-icon="grid"></i>图册 <kbd>G</kbd></button>
     <button id="paint" title="点选家具改款或换色 · F" aria-pressed="false"><i data-icon="brush"></i>改造 <kbd>F</kbd></button>
     <button id="hand" title="取消摆放，搬起的家具回原位" aria-keyshortcuts="Escape" hidden>取消 <kbd>Esc</kbd></button>
-    <button id="decorateRoom" title="墙面、地板与线脚 · H"><i data-icon="house"></i>墙地 <kbd>H</kbd></button>
+    <button id="decorateRoom" title="墙面、地板与屋外 · H"><i data-icon="house"></i>墙地 <kbd>H</kbd></button>
     <button id="leaveBuild" title="结束布置">完成 <i data-icon="tick"></i></button>
   </div>
   <div class="rack"><button data-step="-1" aria-label="上一个" data-icon="left"></button><div id="stock"></div><button data-step="1" aria-label="下一个" data-icon="right"></button></div>
@@ -265,10 +265,47 @@
     </div>
     <div id="menuLinks">
       <button id="menuCloset" title="捏脸与试穿 · I" aria-keyshortcuts="I"><i data-icon="hanger"></i>我的衣橱<kbd>I</kbd></button>
+      <button id="showHomes" aria-controls="homes"><i data-icon="house"></i>我的小屋</button>
       <button id="showGuide" aria-controls="guide"><i data-icon="book"></i>操作说明<i data-icon="right"></i></button>
     </div>
     <button class="cta resume" id="resume">继续散步<i data-icon="arrow"></i></button>
   </div>
+  <section class="panel" id="homes" aria-labelledby="homesTitle" hidden>
+    <div class="panelHead">
+      <div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; HYTTER</div><h2 id="homesTitle">我的小屋</h2></div>
+      <button id="homesBack" class="round" aria-label="返回菜单" data-icon="close"></button>
+    </div>
+    <div id="homeCurrent">
+      <i data-icon="house"></i>
+      <div><strong id="homeTitle"></strong><small id="homeDetail"></small></div>
+      <button id="renovateHome">改户型</button>
+      <button id="renameHome">改名</button>
+    </div>
+    <section id="renovateNote" aria-labelledby="renovateTitle" hidden>
+      <strong id="renovateTitle">改建这间小屋？</strong>
+      <p id="renovateIntro"></p>
+      <p>家具尽量留在原位。放不下的会收到图册的「改建收纳」里，可以连同摆件一起拿回。改建版单独保存，原屋和布置完整保留。</p>
+      <div><button id="cancelRenovation">取消</button><button id="editPlan">继续画户型</button></div>
+    </section>
+    <form id="renameForm" hidden>
+      <input id="renameInput" aria-label="当前小屋名字" maxlength="20" required autocomplete="off">
+      <button type="submit">保存</button>
+      <button type="button" id="cancelRename">取消</button>
+    </form>
+    <div id="homeList" role="group" aria-label="回到其他小屋"></div>
+    <form id="newHome">
+      <label for="homeName">新建小屋</label>
+      <p>带上现在的造型、衣橱和收藏。每间小屋的布置都单独保存在这台设备上。</p>
+      <input id="homeName" maxlength="20" autocomplete="off" aria-label="新小屋名字">
+      <div class="select" role="group" aria-label="户型">
+        <button type="button" data-home-plan="open" aria-pressed="false">开放式</button>
+        <button type="button" data-home-plan="custom" aria-pressed="true" class="selected">自己设计</button>
+      </div>
+      <button type="submit" id="createHome" class="cta resume">画户型<i data-icon="arrow"></i></button>
+    </form>
+    <p id="homeWarning" role="status" hidden></p>
+    <div id="homeExport" class="files" hidden><button id="exportTemporary"><i data-icon="down"></i>导出临时布置</button></div>
+  </section>
   <section class="panel" id="guide" aria-labelledby="guideTitle" hidden>
     <div class="panelHead">
       <div><div class="eyebrow">FJORDLY &nbsp; / &nbsp; HÅNDBOK</div><h2 id="guideTitle">操作说明</h2></div>
@@ -322,7 +359,7 @@
         <dt>柜门</dt><dd><kbd>X</kbd> 开合柜门、抽屉和烤箱。<br>手里有东西时按空格开柜。按住 <kbd>F</kbd> 俯身收纳。</dd>
         <dt>浴室</dt><dd><kbd>X</kbd> 掀盖或合盖，开盖后 <kbd>E</kbd> 抬起或放下坐圈。</dd>
         <dt>水龙头</dt><dd><kbd>X</kbd> 开关水，<kbd>E</kbd> 塞住排水口或放水。</dd>
-        <dt>火炉</dt><dd>在柴架或柴棚按 <kbd>X</kbd> 取柴，<kbd>E</kbd> 放回。<br>对炉门按 <kbd>X</kbd> 添柴，空手时开合炉门。<br>布置时按 <kbd>E</kbd> 在主屋搬动壁炉，<kbd>F</kbd> 改色。</dd>
+        <dt>火炉</dt><dd>在柴架或柴棚按 <kbd>X</kbd> 取柴，<kbd>E</kbd> 放回。<br>对炉门按 <kbd>X</kbd> 添柴，空手时开合炉门。<br>布置时按 <kbd>E</kbd> 搬动壁炉，<kbd>F</kbd> 换款、改色。</dd>
         <dt>灯具</dt><dd><kbd>X</kbd> 点亮或熄灭。按 <kbd>E</kbd> 可拿起台灯、烛台和提灯。</dd>
       </dl>
     </section>
@@ -345,10 +382,10 @@
         <p>布置时指向椅子按 <kbd>F</kbd>。先给木架刷漆，<br>再为椅背选一块喜欢的布。</p>
       </div></div>
       <dl>
-        <dt>款式</dt><dd>也可点「改造」再点家具。烟管能单独配色。<br>选好后点「用这一款」，<kbd>Esc</kbd> 放弃改动。</dd>
+        <dt>款式</dt><dd>点「改造」再选家具。书架能换宽度和层数。<br>选好后点「用这一款」，<kbd>Esc</kbd> 放弃改动。</dd>
         <dt>图册</dt><dd>散步时按 <kbd>G</kbd> 找同款，布置时按 <kbd>G</kbd> 搜索家具。<br>点图片拿起，点「改造」换色或改款。<br>室内和院子共用家居额度，节日物件单独计数。</dd>
         <dt>收藏</dt><dd>点爱心记下搭配。同款的不同配色可以分开存。</dd>
-        <dt>墙地</dt><dd>按 <kbd>H</kbd> 选择墙面、线脚或地面。印花的花色与底色可以分开调。</dd>
+        <dt>墙地</dt><dd>按 <kbd>H</kbd> 选择墙面、线脚或地面。印花的花色与底色可以分开调。选「屋外」可换外墙、窗框、门、栅栏与院树叶色。</dd>
         <dt>挂放</dt><dd>窗帘对准窗框，吊灯对准横梁或天花板。俯视时点吊灯图标可暂时隐藏灯罩。</dd>
       </dl>
     </section>

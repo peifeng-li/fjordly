@@ -31,22 +31,31 @@ Fjordly  /  在峡湾等你
 - 涉水交互参考 [cheapwater](https://github.com/mqnc/cheapwater)（MIT）用法线变化扰动倒影的思路。岸线、水深、脚步波与飞沫由本项目实现，没有引入其源码或模型。
 - 家居编辑参考 [OpenPlan3D](https://github.com/laanlabs/openPlan3D)（MIT）中的房间分类、家具调整，以及 [Three.js Configurators](https://github.com/1MrHad1/threejs-configurators)（MIT）按部件选择木纹和织物的做法。未引入这些项目的代码、模型或贴图。布料印花和藤编起伏在 Blender 中生成，用上表的 CC0 亚麻及木材提供底纹。
 - 渲染使用 [Three.js](https://github.com/mrdoob/three.js)（MIT）及其 GLTFLoader、HDRLoader、Meshopt 解码器。压缩使用 [meshoptimizer](https://github.com/zeux/meshoptimizer)（MIT）及 [glTF Transform](https://gltf-transform.dev/)（MIT）。
-- 开发工具包括 Blender / Cycles、Vite、Playwright、Sharp，仅在开发时使用。木屋与院景模型、室内道具、猫的虎斑纹、玫瑰彩绘、地毯纹样和交互在本项目制作。涉水脚步使用上列录音，其他环境声由 Web Audio 合成。
+- 开发工具包括 Blender / Cycles、Vite、Playwright、Sharp，仅在开发时使用。木屋与院景模型、自制室内道具、猫的虎斑纹、玫瑰彩绘、地毯纹样和交互在本项目制作。涉水脚步使用上列录音，其他环境声由 Web Audio 合成。
 - 雪地参考 [Parallax Environmental Prints](https://github.com/dstewart3919/parallax-environmental-prints)。极光参考 [AuroraRendererUnity](https://github.com/olawlor/AuroraRendererUnity)。风场参考 [Three Grass Demo](https://github.com/James-Smyth/three-grass-demo)。角色表情与骨架组织参考 [three-vrm](https://github.com/pixiv/three-vrm)。相关实现与着色器在本项目编写，未打包上述项目的代码或模型。
 
 ## 镜中角色与衣橱
 
 这一轮参考了日文项目 [VRoid 面部形态与表情](https://github.com/hinzka/52blendshapes-for-VRoid-face) 的局部表情分解、[pixiv 的视线控制](https://github.com/pixiv/three-vrm/blob/dev/packages/three-vrm-core/src/lookAt/VRMLookAt.ts) 以及韩文 [Naia 的眨眼与视线说明](https://github.com/nextain/naia-shell/issues/361)，并对照了 [VRM Avatar Maker](https://github.com/ffunch/vrm-avatar-maker) 与 [Avatar Studio](https://github.com/memoriesrohit/avatar-studio) 的写实换装方式。脸部调整、视线和角膜反光由本项目在 Blender、Three.js 里实现。未分发上述项目的源码。实际用到的人物素材如下。
 
-角色的面部和手部使用了 [MakeHuman Community · MPFB 2](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 的 hm08 基础网格和 58 组变形数据。基础网格署名 Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。[随附图形资产的授权说明](https://github.com/makehumancommunity/mpfb2/blob/30c159e4632ce72a6c0c6ec9650987cf432608cc/LICENSE.md)将素材列为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。只读取网格与位移数据，不分发 MPFB 插件。半扎长发等六款发型、眉睫、虹膜、肤色调节和雀斑、耳坠、服装裁片、织纹配色与表情组合由本项目制作。衣料复用上表的羊毛、针织和亚麻纹理。
+角色的面部、颈部、肩胸和手部使用了 [MakeHuman Community · MPFB 2](https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data) 的 hm08 基础网格和 58 组变形数据。基础网格署名 Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。[随附图形资产的授权说明](https://github.com/makehumancommunity/mpfb2/blob/30c159e4632ce72a6c0c6ec9650987cf432608cc/LICENSE.md)将素材列为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。只读取网格与位移数据，不分发 MPFB 插件。半扎长发等六款发型、眉睫、虹膜、肤色调节和雀斑、耳坠、服装裁片、织纹配色与表情组合由本项目制作。衣料复用上表的羊毛、针织和亚麻纹理。
 
-另使用 [ffunch 整理的 VRM Avatar Maker 资产](https://github.com/ffunch/vrm-avatar-maker/blob/1435345c66da752e0e7a3b6cbae2c09bb1766c98/ASSETS.md) 中两项 MakeHuman 社区的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 图形素材。东亚成年女性肤色图 `skin_young_asian_female.jpg` 仅取面部，按 hm08 的 UV 重新投影，融入五官与肤色可调的贴图。MRT 创作的 *Bob, curled with bangs*（`toigo_curled_under_bob_with_bangs`）按原网格与绑定数据贴合头部，重做发梢、发束和染色材质，用于「内扣齐刘海」。原始素材只参与本地建模，网页使用合并后的角色和面部贴图。
+另使用 [ffunch 整理的 VRM Avatar Maker 资产](https://github.com/ffunch/vrm-avatar-maker/blob/1435345c66da752e0e7a3b6cbae2c09bb1766c98/ASSETS.md) 中两项 MakeHuman 社区的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 图形素材。东亚成年女性肤色图 `skin_young_asian_female.jpg` 用于 P153 至 P166 和 P168 的面部投影。仅取面部区域，按 hm08 的 UV 与游戏中的程序化肤色贴图融合。MRT 创作的 *Bob, curled with bangs*（`toigo_curled_under_bob_with_bangs`）按原网格与绑定数据贴合头部，重做发梢、发束和染色材质，用于「内扣齐刘海」。原始素材只参与本地建模，网页使用合并后的角色和面部贴图。
 
 脸部编辑参考 [MPFB 形态编辑](https://static.makehumancommunity.org/mpfb/docs/assets/creating_a_target.html)，眉毛、睫毛和服装的贴合方式参考 [MPFB 网格绑定](https://github.com/makehumancommunity/makehuman-static-website/blob/master/content/MPFB/Docs/rigging_mesh_assets.md)和 [MB-Lab 服装适配](https://github.com/animate1978/MB-Lab-docs/blob/master/docs/proxy.rst)。项目使用自行编写的网格细分、重心坐标插值和蒙皮逻辑。
 
 ## 建筑、家具与图案
 
 主屋、厨房与浴室、粮仓、院景、家具和节日摆件由本项目用 Blender 脚本建模。外墙、室内和地形分别烘焙。图册缩略图从同一批模型生成。墙地、软装和包装纸共享自制印花分色图。蔷薇、风铃草、八瓣花、双色格纹、窄条纹、毛绒起伏、编绳、八角地砖和点心表面的气孔为程序化绘制。小幅风景和植物挂画由脚本生成。杯瓶与镜面效果由运行时着色器绘制。中文和西文字体使用设备上的系统字库，页面不分发字体文件。
+
+## 茶具、厨房器皿与书桌
+
+以下模型与贴图均来自 [Poly Haven](https://polyhaven.com/license)，采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。项目通过 GitHub 取得素材，未使用两处仓库的程序代码。`tools/heirlooms.mjs` 负责拆分与组合器件、调整原点与尺寸、缩小贴图、适配颜色和压缩网格。
+
+- [QuasiRay 收录的茶具](https://github.com/jordan-gibbs/QuasiRay/tree/6774e4630dee44aadac6eac624e57ec5d1ff4f07/public/assets/sunlit_loft/tea_set_01)取自 [Tea Set 01](https://polyhaven.com/a/tea_set_01)，由 Rico Cilliers 建模、James Ray Cock 制作贴图、Jurita Burger 设计图案。在小屋中可分别摆放茶壶、糖罐、杯碟和茶点盘。
+- [The Lost Storm 的器皿清单](https://github.com/marginsystems/the-lost-storm/blob/37d3d0d1831875083f6ce5066ee6ba0f609859a3/ASSETS.md#L995-L998)列出了 Kuutti Siitonen 的 [Jug 01](https://polyhaven.com/a/jug_01)、Aron Łyczek 的 [Ceramic Pot](https://polyhaven.com/a/ceramic_pot)、Oliver Harries 的 [Wooden Bowl 01](https://polyhaven.com/a/wooden_bowl_01) 和 Rico Cilliers 的 [Brass Pot 01](https://polyhaven.com/a/brass_pot_01)。
+
+钢笔与手账、火漆信笺、圆框眼镜、双筒望远镜、车木书桌和双层圆几由本项目在 `art/writing.py` 中建模。手账里的峡湾速写和信封上的心形蜡印也由该脚本绘制。
 
 ## 窗台上的达拉木马
 
@@ -64,7 +73,7 @@ Fjordly  /  在峡湾等你
 
 ## 挪威圣诞
 
-[Store norske leksikon](https://snl.no/julepynt) 和 [Det norske hageselskap](https://www.hageselskapet.no/historiske-hager/juleneket-1/107034) 用于了解圣诞窗星与室外喂鸟麦束的摆放习惯。所有模型、图案与粒子均由本项目生成。游戏中的陆地脚步、炉火、风声使用 Web Audio 的合成噪声和滤波器。游戏没有配乐。
+[Store norske leksikon](https://snl.no/julepynt) 和 [Det norske hageselskap](https://www.hageselskapet.no/historiske-hager/juleneket-1/107034) 用于了解圣诞窗星与室外喂鸟麦束的摆放习惯。圣诞装饰的模型、图案与粒子均由本项目生成。游戏中的陆地脚步、炉火、风声使用 Web Audio 的合成噪声和滤波器。游戏没有配乐。
 
 
 — Three.js —

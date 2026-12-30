@@ -1,4 +1,4 @@
-import{H as T,W as z,D as F,U as D,R as B,V as w,M as b,a as A}from"./three-586H12IE.js";const E=1800,n=1440,g=e=>Math.max(1.15,e/150),R={spring:360,summer:255,autumn:435,winter:570},S={spring:1170,summer:1305,autumn:1065,winter:915},x=(e,r,t)=>t?e.spring*t.x+e.summer*t.y+e.autumn*t.z+e.winter*t.w:e[r];function L(e,r){const t=e.autoMinute;if(t===void 0)return e.beforeDawn===void 0?e.time:3+e.beforeDawn;const o=x(R,e.season,r),i=x(S,e.season,r);return t<o?3+Math.pow(t/o,g(o)):t<i?2*(t-o)/(i-o):3-Math.pow((n-t)/(n-i),g(n-i))}function N(e,r,t){const o=x(R,r,t),i=x(S,r,t);return e>=3?o*Math.pow(e-3,1/g(o)):e>=2?n-(n-i)*Math.pow(3-e,1/g(n-i)):o+e*(i-o)*.5}function U(e,r,t=!1,o){delete e.autoMinute,delete e.beforeDawn,e.time=r<=3?r:r<3.5?3:0,t?e.autoMinute=N(r,e.season,o)%n:r>3&&r<4&&(e.beforeDawn=r-3)}function j(e,r){e.autoMinute!==void 0&&(e.autoMinute=(e.autoMinute+r*n/E)%n)}function V(e){const r=Math.floor(e+1e-8)%n;return String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0")}function $({time:e,autoMinute:r,beforeDawn:t}){if(r!==void 0){if(!Number.isFinite(r)||r<0||r>=n||t!==void 0)throw Error("自动时间有误");return{autoMinute:r}}if(t!==void 0){if(!Number.isFinite(t)||t<=0||t>=1||e!==(t<.5?3:0))throw Error("破晓时段有误");return{beforeDawn:t}}return{}}const W={value:1},_=`
+import{H as T,W as z,D as F,U as D,R as B,V as w,M as b,a as A}from"./three-B72ng3Ij.js";const E={value:1},N=`
   uniform float windGain;
   const vec2 eastWind=vec2(.944,-.33);
   vec2 gust(vec2 p,float t){
@@ -9,7 +9,7 @@ import{H as T,W as z,D as F,U as D,R as B,V as w,M as b,a as A}from"./three-586H
     float swing=.112*sin(.904*front+.73*across-t*.73)+.143*sin(1.997*front-t*.43);
     return windGain*(eastWind*(pulse+swing)+vec2(.33,.944)*(.186*sin(.442*front-t+.917*across)));
   }
-`,C=_+`
+`,W=N+`
   #ifdef USE_INSTANCING
     vec3 inBladeFrame(vec2 v){
       mat3 m=mat3(instanceMatrix);
@@ -17,7 +17,7 @@ import{H as T,W as z,D as F,U as D,R as B,V as w,M as b,a as A}from"./three-586H
       return (vec3(v.x,0.,v.y)*m)*inverseScale;
     }
   #endif
-`;function Y(e,r,t,o=!1,i=!1){e.uniforms.windGain=W,e.uniforms.breeze=r,e.uniforms.burden=t,e.vertexShader=C+`uniform float breeze,burden;
+`;function L(e,r,t,o=!1,i=!1){e.uniforms.windGain=E,e.uniforms.breeze=r,e.uniforms.burden=t,e.vertexShader=W+`uniform float breeze,burden;
 `+e.vertexShader.replace("#include <begin_vertex>",`
     #include <begin_vertex>
     #ifdef USE_INSTANCING
@@ -50,7 +50,7 @@ import{H as T,W as z,D as F,U as D,R as B,V as w,M as b,a as A}from"./three-586H
         }
       `}
     #endif
-  `)}const k=`
+  `)}const _=1800,n=1440,g=e=>Math.max(1.15,e/150),R={spring:360,summer:255,autumn:435,winter:570},S={spring:1170,summer:1305,autumn:1065,winter:915},x=(e,r,t)=>t?e.spring*t.x+e.summer*t.y+e.autumn*t.z+e.winter*t.w:e[r];function U(e,r){const t=e.autoMinute;if(t===void 0)return e.beforeDawn===void 0?e.time:3+e.beforeDawn;const o=x(R,e.season,r),i=x(S,e.season,r);return t<o?3+Math.pow(t/o,g(o)):t<i?2*(t-o)/(i-o):3-Math.pow((n-t)/(n-i),g(n-i))}function C(e,r,t){const o=x(R,r,t),i=x(S,r,t);return e>=3?o*Math.pow(e-3,1/g(o)):e>=2?n-(n-i)*Math.pow(3-e,1/g(n-i)):o+e*(i-o)*.5}function j(e,r,t=!1,o){delete e.autoMinute,delete e.beforeDawn,e.time=r<=3?r:r<3.5?3:0,t?e.autoMinute=C(r,e.season,o)%n:r>3&&r<4&&(e.beforeDawn=r-3)}function V(e,r){e.autoMinute!==void 0&&(e.autoMinute=(e.autoMinute+r*n/_)%n)}function $(e){const r=Math.floor(e+1e-8)%n;return String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0")}function Y({time:e,autoMinute:r,beforeDawn:t}){if(r!==void 0){if(!Number.isFinite(r)||r<0||r>=n||t!==void 0)throw Error("自动时间有误");return{autoMinute:r}}if(t!==void 0){if(!Number.isFinite(t)||t<=0||t>=1||e!==(t<.5?3:0))throw Error("破晓时段有误");return{beforeDawn:t}}return{}}const k=`
   uniform sampler2D zBuffer;
   uniform vec2 clipRange;
   uniform float pixelHeight;
@@ -164,4 +164,4 @@ void main(){
     c=mix(c,filtered,mixWeight*(.338+.283*sharp));
   }
   gl_FragColor=vec4(c,min(depth,620.));
-}`;function J(e,r,t){const o={currentImage:{value:null},previousImage:{value:null},zBuffer:{value:null},clipRange:{value:new w},pixel:{value:new w},clipToPrevious:{value:new b},trust:{value:0}},i=r(q,o),f=[t(),t()],s=new b,v=new b,m=new A;let p=0,u=!1;function h(){u=!1}function y(d,l,a){const c=f[p],I=f[1-p];if(c.width!==l.width||c.height!==l.height){for(const M of f)M.setSize(l.width,l.height);u=!1}return v.multiplyMatrices(e.projectionMatrix,e.matrixWorldInverse),v.equals(s)?(u=!1,l.texture):(o.trust.value=u&&m.distanceToSquared(e.position)<.17?1:0,o.clipToPrevious.value.copy(s).multiply(e.matrixWorld).multiply(e.projectionMatrixInverse),s.copy(v),m.copy(e.position),o.clipRange.value.set(e.near,e.far),o.pixel.value.set(1/l.width,1/l.height),o.currentImage.value=l.texture,o.previousImage.value=I.texture,o.zBuffer.value=a,d.setRenderTarget(c),i.render(d),p=1-p,u=!0,c.texture)}return{forget:h,render:y}}export{_ as a,C as b,V as c,$ as d,O as e,U as f,j as g,J as m,L as s,Y as t,P as v,W as w};
+}`;function J(e,r,t){const o={currentImage:{value:null},previousImage:{value:null},zBuffer:{value:null},clipRange:{value:new w},pixel:{value:new w},clipToPrevious:{value:new b},trust:{value:0}},i=r(q,o),f=[t(),t()],s=new b,v=new b,m=new A;let p=0,u=!1;function h(){u=!1}function y(d,l,a){const c=f[p],I=f[1-p];if(c.width!==l.width||c.height!==l.height){for(const M of f)M.setSize(l.width,l.height);u=!1}return v.multiplyMatrices(e.projectionMatrix,e.matrixWorldInverse),v.equals(s)?(u=!1,l.texture):(o.trust.value=u&&m.distanceToSquared(e.position)<.17?1:0,o.clipToPrevious.value.copy(s).multiply(e.matrixWorld).multiply(e.projectionMatrixInverse),s.copy(v),m.copy(e.position),o.clipRange.value.set(e.near,e.far),o.pixel.value.set(1/l.width,1/l.height),o.currentImage.value=l.texture,o.previousImage.value=I.texture,o.zBuffer.value=a,d.setRenderTarget(c),i.render(d),p=1-p,u=!0,c.texture)}return{forget:h,render:y}}export{N as a,W as b,$ as c,Y as d,O as e,j as f,V as g,J as m,U as s,L as t,P as v,E as w};
